@@ -42,11 +42,12 @@
     .admin-toolbar { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .admin-toolbar-title { font-size: 13px; font-weight: 700; color: #34d399; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .join-code-pill { background: rgba(9,13,22,0.85); border: 1px solid rgba(52,211,153,0.4); color: #fde047; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+    .pending-count-pill { background: rgba(245,158,11,0.22); border: 1px solid rgba(245,158,11,0.5); color: #fbbf24; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
     .admin-toolbar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn { border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; padding: 8px 13px; }
     .btn-primary { background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo)); color: #fff; }
-    .btn-green { background: var(--accent-green); color: #06281e; font-weight: 700; }
+    .btn-green { background: var(--accent-green); color: #06281e; font-weight: 800; }
     .btn-amber { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4); color: #fbbf24; }
     .btn-rose { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
     .btn-ghost { background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-main); }
@@ -54,14 +55,17 @@
 
     .toolbar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .search-box { flex: 1; min-width: 220px; max-width: 380px; }
-    .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
     .student-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
     .student-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+    .student-card.pending-card { border-color: rgba(245,158,11,0.65); background: rgba(245,158,11,0.04); }
     .stu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 6px; }
     .stu-id-title { font-size: 17px; font-weight: 800; }
     .stu-admin-sub { font-size: 12.5px; color: #34d399; font-weight: 600; margin-top: 3px; }
     .dday-badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; background: rgba(99,102,241,0.22); color: #c7d2fe; white-space: nowrap; }
+    .pending-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(245,158,11,0.22); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); white-space: nowrap; }
     .privacy-box { background: rgba(255,255,255,0.02); border: 1px dashed var(--card-border); border-radius: 8px; padding: 10px; font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+    .privacy-box.pending-box { border-color: rgba(245,158,11,0.45); color: #fde68a; background: rgba(245,158,11,0.06); }
 
     .stu-events-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .event-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); border-radius: 6px; padding: 3px 7px; font-size: 11px; }
@@ -76,7 +80,6 @@
     input, select, textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-main); padding: 9px 11px; border-radius: 8px; font-size: 13.5px; outline: none; }
     input:focus, select:focus { border-color: var(--accent-blue); }
 
-    /* 9대 종목 등록·수정 폼 카드 */
     .ev-config-list { display: flex; flex-direction: column; gap: 8px; }
     .ev-config-row { background: rgba(9,13,22,0.75); border: 1px solid var(--card-border); border-radius: 8px; padding: 10px 12px; }
     .ev-config-row.disabled-ev { opacity: 0.45; }
@@ -85,7 +88,6 @@
     .ev-check-lbl input { width: 16px; height: 16px; accent-color: var(--accent-blue); }
     .ev-inputs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    /* 1년 주기화 타임라인 배너 */
     .macro-panel { background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08)); border: 1px solid rgba(59,130,246,0.35); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
     .macro-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .phase-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
@@ -93,7 +95,6 @@
     .phase-pill.active-phase { background: rgba(59,130,246,0.22); border-color: var(--accent-blue); color: #fff; font-weight: 700; box-shadow: 0 0 12px rgba(59,130,246,0.25); }
     .phase-pill .p-num { font-size: 10px; color: #93c5fd; display: block; margin-bottom: 2px; }
 
-    /* 성적표 그리드 */
     .scorecard-panel, .chart-box { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
     .scorecard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
     .sc-item { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; cursor: pointer; transition: 0.2s; }
@@ -105,7 +106,6 @@
     .sc-bar-bg { height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
     .sc-bar-fill { height: 100%; border-radius: 99px; }
 
-    /* 처방전 & 드릴 카드 */
     .rx-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.06)); border: 1px solid rgba(99,102,241,0.35); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
     .drill-card { background: rgba(9,13,22,0.8); border: 1px solid rgba(59,130,246,0.35); border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .drill-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-right: 6px; }
@@ -179,10 +179,11 @@
     <div class="admin-toolbar-title">
       <span>🔓 교사·코치 관리자 모드</span>
       <span class="join-code-pill" id="admin-join-code-display">가입코드: 2026</span>
+      <span class="pending-count-pill" id="admin-pending-display" style="display:none;">⏳ 승인 대기: 0명</span>
     </div>
     <div class="admin-toolbar-btns">
       <button class="btn btn-ghost" onclick="openModal('teacher-guide-modal')">📘 운영 안내</button>
-      <button class="btn btn-green" onclick="openStudentFormModal(null)">➕ 학생 등록</button>
+      <button class="btn btn-green" onclick="openStudentFormModal(null)">➕ 학생 즉시등록</button>
       <button class="btn btn-primary" onclick="openStandardsModal()">📏 기본 배점표 수정</button>
       <button class="btn btn-amber" onclick="openSettingModal('joincode')">🔐 가입코드</button>
       <button class="btn btn-ghost" onclick="exportAllCSV()">📊 전체 성적·일지 CSV</button>
@@ -198,9 +199,9 @@
       <div>
         <span class="badge">⚡ 9대 실기 종목 · 1년(52주) 5단계 주기화 · 오버커밍 아이소메트릭 & 탄성(SSC)</span>
         <h2>실기 만점 타겟 주기화 & 개인별 약점 정밀 보강 시스템</h2>
-        <p>목표 실기 시험일(D-Day)과 지망 대학 만점 기준을 설정하면, <strong>1년 주기화 훈련 단계</strong>와 <strong>종목별 약점 맞춤 드릴</strong>이 자동 처방됩니다.</p>
+        <p>입시생 가입 신청 후 <strong>교사·코치 승인</strong>이 완료되면, 목표 시험일(D-Day) 기준 <strong>1년 주기화 단계</strong>와 <strong>종목별 맞춤 드릴</strong>이 활성화됩니다.</p>
       </div>
-      <button class="btn btn-primary" style="padding:12px 18px;" onclick="openStudentFormModal(null)">➕ 입시생 등록하기</button>
+      <button class="btn btn-primary" style="padding:12px 18px;" onclick="openStudentFormModal(null)">➕ 입시생 가입 신청하기</button>
     </div>
 
     <div class="toolbar-row">
@@ -224,10 +225,8 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;" id="det-actions"></div>
     </div>
 
-    <!-- 1년 장기 주기화 타임라인 -->
     <div class="macro-panel" id="macro-panel"></div>
 
-    <!-- 9대 실기 종목 성적표 (응시 종목만 표시) -->
     <div class="scorecard-panel">
       <div class="section-title">
         <span style="color:#60a5fa;">📊 실기 종목별 만점 대비 현황 (종목 클릭 시 약점 진단·처방 전환)</span>
@@ -236,14 +235,12 @@
       <div id="scorecard-grid" class="scorecard-grid"></div>
     </div>
 
-    <!-- 하위 3개 탭 -->
     <div class="sub-tabs">
       <button class="sub-tab-btn active" id="subtab-rx" onclick="switchSubTab('rx')">🎯 종목별 약점 진단 & 주기화 맞춤 처방</button>
       <button class="sub-tab-btn" id="subtab-log" onclick="switchSubTab('log')">🗓️ 일일 실기 훈련 일지</button>
       <button class="sub-tab-btn" id="subtab-growth" onclick="switchSubTab('growth')">📈 실기 기록 변화 그래프</button>
     </div>
 
-    <!-- SUB 1: 약점 진단 & 주기화 맞춤 처방 -->
     <div id="panel-rx">
       <div class="rx-box">
         <div class="form-grid" style="margin-bottom:12px;">
@@ -284,7 +281,6 @@
       </div>
     </div>
 
-    <!-- SUB 2: 일일 훈련 일지 -->
     <div id="panel-log" style="display:none;">
       <div class="chart-box">
         <div class="section-title"><span>✍️ 오늘의 실기 훈련 일지 기록</span></div>
@@ -312,7 +308,6 @@
       </div>
     </div>
 
-    <!-- SUB 3: 실기 기록 변화 그래프 -->
     <div id="panel-growth" style="display:none;">
       <div class="chart-box">
         <div class="section-title">
@@ -340,22 +335,22 @@
 <div class="modal-backdrop" id="student-form-modal">
   <div class="modal-box" style="max-width:680px;">
     <div class="modal-header">
-      <h3 id="stu-modal-title">➕ 입시생 등록 및 실기 기록 입력</h3>
+      <h3 id="stu-modal-title">➕ 입시생 가입 신청 및 실기 기록 입력</h3>
       <button class="modal-close" onclick="closeModal('student-form-modal')">×</button>
     </div>
     <form onsubmit="saveStudentForm(event)">
       <input type="hidden" id="stu-edit-id">
       <div class="form-grid">
         <div class="form-group full" id="stu-join-group" style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); padding:9px 11px; border-radius:8px;">
-          <label style="color:#fbbf24;">🔐 학교·학원 가입 인증코드 *</label>
+          <label style="color:#fbbf24;">🔐 학교·학원 가입 인증코드 * (신청 후 선생님 승인을 거쳐 등록 완료됩니다)</label>
           <input type="text" id="stu-join-code" maxlength="8" placeholder="선생님이 안내한 가입코드 입력">
         </div>
         <div class="form-group full" id="stu-loginid-group">
           <label>공개 아이디 (ID) * — 목록 카드 표시 별칭 (실명 비공개)</label>
           <input type="text" id="stu-loginid" placeholder="예: jump_master01" required>
         </div>
-        <div class="form-group"><label>학번 / 수험번호 * (관리자 확인용)</label><input type="text" id="stu-num" placeholder="예: 30214" required></div>
-        <div class="form-group"><label>실명 * (관리자 확인용)</label><input type="text" id="stu-name" placeholder="예: 김도약" required></div>
+        <div class="form-group"><label>학번 / 수험번호 * (관리자 승인·확인용)</label><input type="text" id="stu-num" placeholder="예: 30214" required></div>
+        <div class="form-group"><label>실명 * (관리자 승인·확인용)</label><input type="text" id="stu-name" placeholder="예: 김도약" required></div>
         <div class="form-group">
           <label>성별 * / 소속 반</label>
           <div style="display:flex; gap:6px;">
@@ -397,7 +392,7 @@
           </label>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary btn-full">저장하고 1년 주기화 처방 시작하기</button>
+      <button type="submit" class="btn btn-primary btn-full" id="stu-submit-btn">가입 신청서 제출하기 (교사 승인 후 활성화)</button>
     </form>
   </div>
 </div>
@@ -425,9 +420,9 @@
       <button class="modal-close" onclick="closeModal('user-guide-modal')">×</button>
     </div>
     <div class="guide-step-card">
-      <span class="guide-step-badge">STEP 1 · 응시 종목 및 목표 설정</span>
-      <div class="guide-step-title">1. 지망 대학 만점 기준과 D-Day 입력</div>
-      <div class="guide-step-desc">• <strong>[➕ 입시생 등록하기]</strong>에서 9대 실기 종목 중 본인이 치르는 종목만 체크하고 현재 기록을 입력하세요.<br>• 대학마다 만점 기준이 다르므로, 본인의 지망 대학 요강에 맞춰 <strong>만점 기준치</strong>와 <strong>1감 급간(예: 3cm당 1감)</strong>을 직접 수정할 수 있습니다.</div>
+      <span class="guide-step-badge">STEP 1 · 가입 신청 및 선생님 승인</span>
+      <div class="guide-step-title">1. 가입 신청 후 선생님 승인을 기다려 주세요</div>
+      <div class="guide-step-desc">• <strong>[➕ 입시생 가입 신청하기]</strong>에서 학번·실명과 응시 종목 기록을 제출하면 <strong>‘⏳ 교사 승인 대기’</strong> 상태로 등록됩니다.<br>• 선생님이 관리자 모드에서 <strong>[✅ 가입 승인]</strong>을 완료하시면 설정한 숫자 4자리 비밀번호로 로그인할 수 있습니다.</div>
     </div>
     <div class="guide-step-card">
       <span class="guide-step-badge">STEP 2 · 1년(52주) 5단계 주기화 확인</span>
@@ -442,7 +437,7 @@
   </div>
 </div>
 
-<!-- 4. 교사·코치 운영 안내 (관리자 전용) -->
+<!-- 4. 교사·코치 운영 안내 -->
 <div class="modal-backdrop" id="teacher-guide-modal">
   <div class="modal-box" style="max-width:580px;">
     <div class="modal-header">
@@ -450,14 +445,14 @@
       <button class="modal-close" onclick="closeModal('teacher-guide-modal')">×</button>
     </div>
     <div class="guide-step-card">
-      <span class="guide-step-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">보안 및 기준표 관리</span>
-      <div class="guide-step-title">1. 관리자 비밀번호 변경 및 기본 배점표 업데이트</div>
-      <div class="guide-step-desc">• 로그인 직후 <strong>[🔑 관리자 비번]</strong>과 <strong>[🔐 가입코드]</strong>를 선생님만의 코드로 변경하세요.<br>• 매년 대학 입시 요강이 바뀔 때는 <strong>[📏 기본 배점표 수정]</strong>에서 대표 만점 기준과 급간을 수정할 수 있습니다.</div>
+      <span class="guide-step-badge" style="background:rgba(245,158,11,0.2); color:#fbbf24;">가입 승인 및 보안 관리</span>
+      <div class="guide-step-title">1. 학생 가입 신청 검토 및 [✅ 가입 승인]</div>
+      <div class="guide-step-desc">• 학생이 가입 신청을 제출하면 대시보드 맨 앞에 <strong>노란색 테두리(⏳ 승인 대기)</strong> 카드로 표시됩니다. 학번과 실명을 확인하신 뒤 <strong>[✅ 가입 승인]</strong> 버튼을 누르면 정식 계정이 활성화됩니다.<br>• 학생이 비밀번호를 잊어버린 경우 카드 하단의 <strong>[🔑 비번초기화]</strong> 버튼으로 즉시 초기화할 수 있습니다.</div>
     </div>
     <div class="guide-step-card" style="margin-bottom:0;">
-      <span class="guide-step-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">데이터 백업 및 파기</span>
-      <div class="guide-step-title">2. 전체 성적·일지 엑셀 추출 및 입시 종료 후 파기</div>
-      <div class="guide-step-desc">• <strong>[📊 전체 성적·일지 CSV]</strong> 버튼으로 학생들의 종목별 감점 현황과 훈련 일지를 한 번에 다운로드할 수 있으며, 입시 종료 후 <strong>[🗑️ 일괄 파기]</strong>로 개인정보를 영구 삭제할 수 있습니다.</div>
+      <span class="guide-step-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">기준표 수정 및 데이터 백업·파기</span>
+      <div class="guide-step-title">2. 배점표 일괄 수정 및 CSV 추출</div>
+      <div class="guide-step-desc">• <strong>[📏 기본 배점표 수정]</strong>에서 대표 만점 기준과 급간을 수정할 수 있으며, <strong>[📊 전체 성적·일지 CSV]</strong>로 전체 학생 기록을 엑셀로 저장할 수 있습니다.</div>
     </div>
   </div>
 </div>
@@ -496,7 +491,7 @@
         <label id="auth-input-label">비밀번호</label>
         <input type="password" id="auth-pin-input" maxlength="8" required>
       </div>
-      <div id="auth-error-msg" style="color:#fda4af; font-size:12px; margin-bottom:10px; display:none;">비밀번호가 일치하지 않습니다.</div>
+      <div id="auth-error-msg" style="color:#fda4af; font-size:12px; margin-bottom:10px; display:none;">비밀번호가 일치하지 않거나 아직 교사 승인 전입니다.</div>
       <button type="submit" class="btn btn-primary btn-full">확인</button>
     </form>
   </div>
@@ -688,18 +683,11 @@
     if (isNaN(cur) || isNaN(maxV)) return { ded: 0, gap: 0, pct: 100, label: "만점 달성" };
 
     let diff = meta.dir === 'max' ? (maxV - cur) : (cur - maxV);
-    if (diff <= 0) {
-      return { ded: 0, gap: 0, pct: 100, label: "🌟 만점 달성 (0감)" };
-    }
+    if (diff <= 0) return { ded: 0, gap: 0, pct: 100, label: "🌟 만점 달성 (0감)" };
     const ded = Math.ceil(Math.round((diff / step) * 1000) / 1000);
     const gap = Math.round(diff * 100) / 100;
     const pct = Math.max(15, Math.min(98, Math.round(100 - ded * 7)));
-    return {
-      ded,
-      gap,
-      pct,
-      label: `-${ded}감 (만점까지 ${meta.dir === 'max' ? '+' : '-'}${gap}${meta.unit})`
-    };
+    return { ded, gap, pct, label: `-${ded}감 (만점까지 ${meta.dir === 'max' ? '+' : '-'}${gap}${meta.unit})` };
   }
 
   /* ==================== 4. LOCAL FALLBACK & CLOUD SYNC ==================== */
@@ -709,9 +697,7 @@
     if (!localStorage.getItem(L_ADM)) localStorage.setItem(L_ADM, await sha256("1234"));
     if (!localStorage.getItem(L_JOIN)) localStorage.setItem(L_JOIN, "2026");
     const savedStd = localStorage.getItem(L_STD);
-    if (savedStd) {
-      try { defaultStandards = JSON.parse(savedStd); } catch (e) {}
-    }
+    if (savedStd) { try { defaultStandards = JSON.parse(savedStd); } catch (e) {} }
     if (!localStorage.getItem(L_STU)) {
       const h0 = await sha256("0000");
       const futureDate = new Date(Date.now() + 120 * 86400000).toISOString().split('T')[0];
@@ -719,6 +705,7 @@
       localStorage.setItem(L_STU, JSON.stringify([{
         id: "st_demo1", login_id: "jump_ace01", student_number: "30214", real_name: "김도약(예시)",
         grade_class: "3학년 체대입시반", gender: "M", exam_date: futureDate, weekly_days: 4, weight: 71, pin_hash: h0,
+        approved: true,
         consent_data: { agreed: true, agreedAt: t },
         events_data: {
           longjump: { enabled: true, spec: "일반 규격", targetMax: 285, step: 3, current: 274 },
@@ -747,7 +734,7 @@
     const bar = document.getElementById('sync-status-bar'), txt = document.getElementById('sync-status-text');
     if (isCloud) {
       bar.className = 'sync-bar sync-cloud';
-      txt.textContent = '🟢 실시간 클라우드 DB 연동됨 (학생 스마트폰 ↔ 교사·코치 PC 실시간 동기화)';
+      txt.textContent = '🟢 실시간 클라우드 DB 연동됨 (학생 가입 신청 ↔ 교사·코치 승인 실시간 동기화)';
       const { data: stdRaw } = await sb.rpc('steady_get_standards');
       if (stdRaw && stdRaw !== '{}') { try { defaultStandards = JSON.parse(stdRaw); } catch (e) {} }
       const { data } = isAdmin
@@ -758,8 +745,19 @@
       bar.className = 'sync-bar sync-local';
       txt.textContent = '🟡 로컬 미리보기 모드 (클라우드 키 입력 후 배포 시 실시간 연동)';
       const raw = JSON.parse(localStorage.getItem(L_STU) || '[]');
-      studentList = isAdmin ? raw : raw.map(s => ({ id: s.id, login_id: s.login_id, grade_class: s.grade_class, gender: s.gender, exam_date: s.exam_date }));
+      studentList = isAdmin ? raw : raw.map(s => ({ id: s.id, login_id: s.login_id, grade_class: s.grade_class, gender: s.gender, exam_date: s.exam_date, approved: s.approved !== false }));
     }
+
+    // 관리자 툴바에 승인 대기 인원 카운트 표시
+    const pendingCnt = studentList.filter(s => s.approved === false).length;
+    const pPill = document.getElementById('admin-pending-display');
+    if (isAdmin && pendingCnt > 0) {
+      pPill.style.display = 'inline-block';
+      pPill.textContent = `⏳ 승인 대기: ${pendingCnt}명`;
+    } else {
+      pPill.style.display = 'none';
+    }
+
     renderStudentGrid();
   }
 
@@ -775,14 +773,18 @@
     if (isAdmin) { isAdmin = false; adminPinHash = ''; updateAdminUI(); return; }
     pendingAuthMode = 'admin';
     document.getElementById('auth-modal-title').textContent = '👨‍🏫 교사·코치 관리자 인증';
-    document.getElementById('auth-modal-desc').textContent = '관리자 비밀번호를 입력하면 전체 학생 기록 열람, 기본 배점표 수정 및 CSV 추출이 활성화됩니다.';
+    document.getElementById('auth-modal-desc').textContent = '관리자 비밀번호를 입력하면 학생 가입 승인, 전체 기록 열람, 배점표 수정 및 CSV 추출이 활성화됩니다.';
     document.getElementById('auth-input-label').textContent = '관리자 비밀번호';
     document.getElementById('auth-pin-input').value = '';
     document.getElementById('auth-error-msg').style.display = 'none';
     openModal('auth-modal');
   }
 
-  function openStudentAuth(id, loginId) {
+  function openStudentAuth(id, loginId, isApproved) {
+    if (!isApproved) {
+      alert(`⏳ [🆔 ${loginId}] 계정은 현재 선생님의 가입 승인을 기다리고 있습니다.\n선생님께 승인을 요청하신 뒤 다시 접속해 주세요.`);
+      return;
+    }
     pendingAuthMode = 'student';
     pendingAuthId = id;
     document.getElementById('auth-modal-title').textContent = `🔒 🆔 ${loginId} 본인 확인`;
@@ -813,7 +815,7 @@
     } else {
       const stu = isCloud
         ? (await sb.rpc('steady_verify_student', { p_id: pendingAuthId, p_pin_hash: h })).data?.[0]
-        : JSON.parse(localStorage.getItem(L_STU) || '[]').find(s => s.id === pendingAuthId && s.pin_hash === h);
+        : JSON.parse(localStorage.getItem(L_STU) || '[]').find(s => s.id === pendingAuthId && s.pin_hash === h && s.approved !== false);
       if (stu) { closeModal('auth-modal'); currentAuthHash = h; openStudentDetail(stu); }
       else document.getElementById('auth-error-msg').style.display = 'block';
     }
@@ -828,12 +830,24 @@
     refreshStudentList();
   }
 
+  async function approveStudent(id, realName) {
+    if (!isAdmin) return;
+    if (isCloud) await sb.rpc('steady_approve_student', { p_id: id, p_admin_hash: adminPinHash });
+    else {
+      const a = JSON.parse(localStorage.getItem(L_STU) || '[]');
+      const i = a.findIndex(x => x.id === id);
+      if (i !== -1) { a[i].approved = true; localStorage.setItem(L_STU, JSON.stringify(a)); }
+    }
+    alert(`✅ [${realName}] 학생의 가입이 승인되었습니다. 이제 학생이 비밀번호로 입장할 수 있습니다.`);
+    refreshStudentList();
+  }
+
   function openSettingModal(type, stuId = null, stuName = '') {
     settingTarget = type; pendingAuthId = stuId;
     const inp = document.getElementById('setting-val-input');
     if (type === 'joincode') {
       document.getElementById('setting-modal-title').textContent = '🔐 가입 인증코드 변경';
-      document.getElementById('setting-modal-desc').textContent = '변경 즉시 신규 입시생 등록 화면에 적용됩니다.';
+      document.getElementById('setting-modal-desc').textContent = '변경 즉시 신규 입시생 가입 신청 화면에 적용됩니다.';
       document.getElementById('setting-input-label').textContent = '새 가입코드';
       inp.value = cachedJoinCode;
     } else if (type === 'admin') {
@@ -842,8 +856,8 @@
       document.getElementById('setting-input-label').textContent = '새 비밀번호';
       inp.value = '';
     } else {
-      document.getElementById('setting-modal-title').textContent = `🔑 [${stuName}] 비밀번호 변경`;
-      document.getElementById('setting-modal-desc').textContent = '숫자 4자리 새 비밀번호를 입력하세요.';
+      document.getElementById('setting-modal-title').textContent = `🔑 [${stuName}] 비밀번호 초기화`;
+      document.getElementById('setting-modal-desc').textContent = '초기화할 숫자 4자리 새 비밀번호를 입력하세요.';
       document.getElementById('setting-input-label').textContent = '새 비밀번호 (숫자 4자리)';
       inp.value = isAdmin ? '0000' : '';
     }
@@ -914,22 +928,38 @@
       (s.login_id && s.login_id.toLowerCase().includes(q)) ||
       (isAdmin && ((s.real_name && s.real_name.toLowerCase().includes(q)) || (s.student_number && s.student_number.includes(q))))
     );
-    document.getElementById('student-count-label').textContent = `등록 인원: ${filtered.length}명`;
+    // 승인 대기 카드를 맨 앞쪽에 정렬
+    filtered.sort((a, b) => ((a.approved === false ? 0 : 1) - (b.approved === false ? 0 : 1)));
+
+    const approvedCnt = filtered.filter(s => s.approved !== false).length;
+    const pendingCnt = filtered.filter(s => s.approved === false).length;
+    document.getElementById('student-count-label').textContent = `정식 등록: ${approvedCnt}명` + (pendingCnt > 0 ? ` (승인 대기: ${pendingCnt}명)` : '');
+
     if (!filtered.length) {
       grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:34px; color:var(--text-sub); border:1px dashed var(--card-border); border-radius:var(--radius);">등록된 입시생 계정이 없습니다.</div>`;
       return;
     }
 
     grid.innerHTML = filtered.map(s => {
+      const isApp = s.approved !== false;
       const dday = calcDday(s.exam_date);
       const ddayTxt = dday > 0 ? `D-${dday}` : (dday === 0 ? 'D-Day' : `종료(+${Math.abs(dday)})`);
+
       if (!isAdmin) {
-        return `<div class="student-card" onclick="openStudentAuth('${s.id}','${s.login_id}')">
+        return `<div class="student-card ${isApp ? '' : 'pending-card'}" onclick="openStudentAuth('${s.id}','${s.login_id}', ${isApp})">
           <div>
-            <div class="stu-card-top"><div class="stu-id-title">🆔 ${s.login_id}</div><span class="dday-badge">${ddayTxt}</span></div>
-            <div class="privacy-box">🔒 개인정보 보호 중 (학번·실명·실기 기록 비공개)<br>본인 4자리 비밀번호 입력 후 1년 주기화 처방과 성적표를 확인하세요.</div>
+            <div class="stu-card-top">
+              <div class="stu-id-title">🆔 ${s.login_id}</div>
+              ${isApp ? `<span class="dday-badge">${ddayTxt}</span>` : `<span class="pending-badge">⏳ 교사 승인 대기</span>`}
+            </div>
+            ${isApp
+              ? `<div class="privacy-box">🔒 개인정보 보호 중 (학번·실명·실기 기록 비공개)<br>본인 4자리 비밀번호 입력 후 1년 주기화 처방과 성적표를 확인하세요.</div>`
+              : `<div class="privacy-box pending-box">⏳ 가입 신청이 접수되었습니다.<br>선생님이 관리자 모드에서 승인하면 비밀번호 입력 후 입장할 수 있습니다.</div>`}
           </div>
-          <div class="stu-card-footer"><span>${s.gender === 'M' ? '남학생' : '여학생'} · ${s.grade_class || '입시반'}</span><span style="color:#60a5fa; font-weight:700;">비번 입력 후 열람 →</span></div>
+          <div class="stu-card-footer">
+            <span>${s.gender === 'M' ? '남학생' : '여학생'} · ${s.grade_class || '입시반'}</span>
+            <span style="color:${isApp ? '#60a5fa' : '#fbbf24'}; font-weight:700;">${isApp ? '비번 입력 후 열람 →' : '승인 대기 중'}</span>
+          </div>
         </div>`;
       }
 
@@ -940,19 +970,23 @@
       }).join('');
       const days = new Set((s.logs || []).map(l => l.date)).size;
 
-      return `<div class="student-card" onclick='openStudentDetail(${JSON.stringify(s).replace(/'/g, "&#39;")})'>
+      return `<div class="student-card ${isApp ? '' : 'pending-card'}" onclick='openStudentDetail(${JSON.stringify(s).replace(/'/g, "&#39;")})'>
         <div>
           <div class="stu-card-top">
-            <div><div class="stu-id-title">🆔 ${s.login_id}</div><div class="stu-admin-sub">${s.student_number} ${s.real_name} (${s.gender === 'M' ? '남' : '여'} · ${s.grade_class || ''})</div></div>
-            <span class="dday-badge">${ddayTxt}</span>
+            <div>
+              <div class="stu-id-title">🆔 ${s.login_id}</div>
+              <div class="stu-admin-sub">${s.student_number} ${s.real_name} (${s.gender === 'M' ? '남' : '여'} · ${s.grade_class || ''})</div>
+            </div>
+            ${isApp ? `<span class="dday-badge">${ddayTxt}</span>` : `<span class="pending-badge">⏳ 승인 대기</span>`}
           </div>
           <div class="stu-events-wrap">${chips}</div>
         </div>
         <div>
           <div class="stu-card-footer"><span>🗓️ 누적 훈련일: <strong style="color:#60a5fa;">${days}일</strong> (${(s.logs||[]).length}건)</span><span>상세 열람 →</span></div>
           <div style="display:flex; gap:5px; margin-top:8px;" onclick="event.stopPropagation()">
+            ${!isApp ? `<button class="btn btn-green" style="flex:1; padding:5px; font-size:11.5px;" onclick="approveStudent('${s.id}','${s.real_name}')">✅ 가입 승인</button>` : ''}
             <button class="btn btn-amber" style="flex:1; padding:4px; font-size:11px;" onclick="openSettingModal('stu','${s.id}','${s.real_name}')">🔑 비번초기화</button>
-            <button class="btn btn-rose" style="padding:4px 8px; font-size:11px;" onclick="deleteStudent('${s.id}','${s.real_name}')">삭제</button>
+            <button class="btn btn-rose" style="padding:4px 8px; font-size:11px;" onclick="deleteStudent('${s.id}','${s.real_name}')">${isApp ? '삭제' : '거절'}</button>
           </div>
         </div>
       </div>`;
@@ -961,7 +995,13 @@
 
   function openStudentFormModal(stu) {
     const isEdit = Boolean(stu);
-    document.getElementById('stu-modal-title').textContent = isEdit ? `✏️ 🆔 ${stu.login_id} 응시 종목 · 목표 기준 · 기록 수정` : '➕ 입시생 등록 및 실기 기록 입력';
+    document.getElementById('stu-modal-title').textContent = isEdit
+      ? `✏️ 🆔 ${stu.login_id} 응시 종목 · 목표 기준 · 기록 수정`
+      : (isAdmin ? '➕ 입시생 즉시 등록 (관리자 권한)' : '➕ 입시생 가입 신청 및 실기 기록 입력');
+    document.getElementById('stu-submit-btn').textContent = isEdit
+      ? '수정 내용 저장하기'
+      : (isAdmin ? '즉시 등록 완료하기' : '가입 신청서 제출하기 (교사 승인 후 활성화)');
+
     document.getElementById('stu-edit-id').value = isEdit ? stu.id : '';
     document.getElementById('stu-loginid-group').style.display = isEdit ? 'none' : 'block';
     document.getElementById('stu-loginid').required = !isEdit;
@@ -1072,7 +1112,11 @@
       const pin_hash = await sha256(pin);
       const t = getTodayStr();
       const records = Object.keys(events_data).filter(k => events_data[k].enabled).map(k => ({ date: t, event: k, value: events_data[k].current }));
-      const payload = { id: 'st_' + Date.now(), login_id, student_number, real_name, grade_class, gender, exam_date, weekly_days, weight, pin_hash, events_data, records, logs: [], consent_data: { agreed: true, agreedAt: new Date().toISOString() } };
+      const payload = {
+        id: 'st_' + Date.now(), login_id, student_number, real_name, grade_class, gender, exam_date, weekly_days, weight, pin_hash,
+        approved: isAdmin,
+        events_data, records, logs: [], consent_data: { agreed: true, agreedAt: new Date().toISOString() }
+      };
 
       if (isCloud) {
         const { data } = await sb.rpc('steady_register', { p_join_code: joinCode, p_admin_hash: adminPinHash, p_data: payload });
@@ -1084,7 +1128,11 @@
         arr.unshift(payload); localStorage.setItem(L_STU, JSON.stringify(arr));
       }
       closeModal('student-form-modal'); refreshStudentList();
-      alert(`✅ [🆔 ${login_id}] 등록 완료! 카드 클릭 후 설정하신 비밀번호로 입장하세요.`);
+      if (isAdmin) {
+        alert(`✅ [🆔 ${login_id}] 즉시 등록이 완료되었습니다.`);
+      } else {
+        alert(`⏳ [🆔 ${login_id}] 가입 신청이 접수되었습니다!\n선생님이 관리자 모드에서 승인하신 뒤 설정하신 비밀번호로 입장하실 수 있습니다.`);
+      }
     }
   }
 
@@ -1099,7 +1147,7 @@
   }
 
   async function deleteStudent(id, name) {
-    if (!isAdmin || !confirm(`[${name}] 학생 계정을 삭제하시겠습니까?`)) return;
+    if (!isAdmin || !confirm(`[${name}] 학생 계정을 삭제(거절)하시겠습니까?`)) return;
     if (isCloud) await sb.rpc('steady_delete_student', { p_id: id, p_admin_hash: adminPinHash });
     else localStorage.setItem(L_STU, JSON.stringify(JSON.parse(localStorage.getItem(L_STU) || '[]').filter(x => x.id !== id)));
     goHome();
@@ -1120,17 +1168,18 @@
     document.getElementById('dashboard-view').style.display = 'none';
     document.getElementById('detail-view').style.display = 'block';
 
+    const isApp = stu.approved !== false;
     const dday = calcDday(stu.exam_date);
     const ddayTxt = dday > 0 ? `D-${dday}` : (dday === 0 ? 'D-Day' : `시험 종료(+${Math.abs(dday)}일)`);
-    document.getElementById('det-title').textContent = `🆔 ${stu.login_id} · ${stu.student_number} ${stu.real_name}`;
+    document.getElementById('det-title').textContent = `🆔 ${stu.login_id} · ${stu.student_number} ${stu.real_name}` + (isApp ? '' : ' [⏳ 승인 대기 중]');
     document.getElementById('det-subtitle').textContent = `${stu.gender === 'M' ? '남학생' : '여학생'} · ${stu.grade_class || '입시반'} · 목표 시험일: ${stu.exam_date} (${ddayTxt}) · 주 ${stu.weekly_days}회 훈련 · 체중 ${stu.weight}kg`;
 
     document.getElementById('det-actions').innerHTML = `
+      ${(isAdmin && !isApp) ? `<button class="btn btn-green" onclick="approveFromDetail()">✅ 지금 가입 승인하기</button>` : ''}
       <button class="btn btn-ghost" onclick="openStudentFormModal(currentStu)">✏️ 응시 종목·목표 수정</button>
       <button class="btn btn-amber" onclick="openSettingModal('stu','${stu.id}','${stu.login_id}')">🔑 비번 변경</button>
     `;
 
-    // 1년 주기화 패널 렌더링
     const ph = getMacroPhase(dday);
     const phaseList = [
       { n: 1, title: "1단계·해부학적 적응", range: "D-365~271" },
@@ -1156,7 +1205,6 @@
       </div>
     `;
 
-    // 가장 감점이 큰 1순위 약점 종목 자동 선택
     const enabledKeys = Object.keys(stu.events_data).filter(k => stu.events_data[k].enabled);
     let weakestKey = enabledKeys[0], maxDed = -1;
     enabledKeys.forEach(k => {
@@ -1168,6 +1216,13 @@
     renderScorecard();
     populateEventSelectors();
     selectActiveEvent(activeEventKey);
+  }
+
+  async function approveFromDetail() {
+    if (!isAdmin || !currentStu) return;
+    await approveStudent(currentStu.id, currentStu.real_name);
+    currentStu.approved = true;
+    openStudentDetail(currentStu);
   }
 
   function renderScorecard() {
@@ -1237,11 +1292,9 @@
     const wId = document.getElementById('rx-weakness-sel').value;
     const wObj = (WEAKNESS_DB[k] || WEAKNESS_DB.longjump).find(x => x.id === wId) || WEAKNESS_DB[k][0];
 
-    // 컨디션에 따른 세트 수 조절
     let baseSets = ph.idx === 5 ? 2 : (ph.idx === 2 ? 4 : 3);
     if (cond === 'tired') baseSets = Math.max(2, baseSets - 1);
 
-    // 특수 기법 강조에 따른 처방 텍스트 결합
     let focusNote = "";
     if (focus === 'iso') {
       focusNote = "⚡ <strong>[오버커밍 아이소메트릭 집중 모드]</strong> 움직이지 않는 바/스트랩을 목표 관절 각도에서 <strong>4~5초간 100% 전력으로 밀고 당긴 뒤 2분 30초 완전 휴식</strong>을 취해 신경계 동원율을 극대화합니다.";
@@ -1260,7 +1313,6 @@
     `;
 
     const drillsToRender = [...wObj.drills];
-    // 사용자가 아이소메트릭 또는 탄성을 명시적으로 강조했을 때 전용 보강 드릴 추가
     if (focus === 'iso' && !drillsToRender.some(d => d.tag === 'iso')) {
       drillsToRender.unshift({
         tag: "iso", tagTxt: "오버커밍 아이소메트릭",
@@ -1281,7 +1333,7 @@
       });
     }
 
-    document.getElementById('rx-drills-list').innerHTML = drillsToRender.map((d, idx) => {
+    document.getElementById('rx-drills-list').innerHTML = drillsToRender.map(d => {
       const tagCls = d.tag === 'iso' ? 'tag-iso' : (d.tag === 'elastic' ? 'tag-elastic' : 'tag-strength');
       const dosage = d.tag === 'iso'
         ? `4초 전력 × ${baseSets}세트<br><span style="font-size:11px; color:#94a3b8;">휴식 2분30초</span>`
@@ -1302,7 +1354,6 @@
       </div>`;
     }).join('');
 
-    // 주간 마이크로사이클 스케줄
     const wDays = stu.weekly_days || 4;
     const enabledNames = Object.keys(stu.events_data).filter(x => stu.events_data[x].enabled).map(x => EVENTS_META[x].name);
     const schedules = {
@@ -1459,14 +1510,14 @@
 
   function exportAllCSV() {
     if (!isAdmin) return;
-    let csv = "\uFEFF아이디,학번,실명,성별,반,목표시험일,누적훈련일수,총일지건수,종목별감점요약\n";
+    let csv = "\uFEFF승인상태,아이디,학번,실명,성별,반,목표시험일,누적훈련일수,총일지건수,종목별감점요약\n";
     studentList.forEach(s => {
       const days = new Set((s.logs || []).map(l => l.date)).size;
       const summary = Object.keys(s.events_data || {}).filter(k => s.events_data[k].enabled).map(k => {
         const r = calcDeduction(k, s.events_data[k]);
         return `${EVENTS_META[k].name}:${s.events_data[k].current}${EVENTS_META[k].unit}(${r.ded === 0 ? '만점' : `-${r.ded}감`})`;
       }).join(' / ');
-      csv += `"${s.login_id}","${s.student_number}","${s.real_name}","${s.gender}","${s.grade_class || ''}","${s.exam_date}",${days},${(s.logs||[]).length},"${summary}"\n`;
+      csv += `"${s.approved === false ? '승인대기' : '승인완료'}","${s.login_id}","${s.student_number}","${s.real_name}","${s.gender}","${s.grade_class || ''}","${s.exam_date}",${days},${(s.logs||[]).length},"${summary}"\n`;
     });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));

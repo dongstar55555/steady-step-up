@@ -367,8 +367,8 @@
       <input type="hidden" id="stu-edit-id">
       <div class="form-grid">
         <div class="form-group full" id="stu-join-group" style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); padding:9px 11px; border-radius:8px;">
-          <label style="color:#fbbf24;">🔐 학교·학원 가입 인증코드 * (신청 후 선생님 승인을 거쳐 등록 완료됩니다)</label>
-          <input type="text" id="stu-join-code" maxlength="8" placeholder="선생님이 안내한 가입코드 입력">
+          <label style="color:#fbbf24;">🔐 가입 인증코드 * (신청 후 선생님 승인을 거쳐 등록 완료됩니다)</label>
+          <input type="text" id="stu-join-code" maxlength="8" placeholder="선생님이 안내한 가입 인증코드 입력">
         </div>
         <div class="form-group full" id="stu-loginid-group">
           <label>공개 아이디 (ID) * — 목록 카드 표시 별칭 (실명 비공개)</label>
@@ -871,7 +871,6 @@
     return { idx: 5, name: "5단계 · 실전 피킹·테이퍼링기", sub: "Tapering & CNS Recovery (D-14~D-Day)", intensity: "강도는 유지하되 전체 훈련량 50% 축소", vol: "2~3회 × 2세트", rest: "충분한 휴식 · 컨디션 최상화", focus: "순간 폭발력(CNS 피로) 완전 회복 및 시험 당일 최상의 탄력 유지" };
   }
 
-  /* 급간 없이 목표 만점 대비 달성률(%)과 잔여 차이 계산 */
   function calcEventProgress(evKey, evObj) {
     const meta = EVENTS_META[evKey];
     const cur = parseFloat(evObj.current);
@@ -1065,7 +1064,7 @@
     if (type === 'joincode') {
       document.getElementById('setting-modal-title').textContent = '🔐 가입 인증코드 변경';
       document.getElementById('setting-modal-desc').textContent = '변경 즉시 신규 입시생 가입 신청 화면에 적용됩니다.';
-      document.getElementById('setting-input-label').textContent = '새 가입코드';
+      document.getElementById('setting-input-label').textContent = '새 가입 인증코드';
       inp.value = cachedJoinCode;
     } else if (type === 'admin') {
       document.getElementById('setting-modal-title').textContent = '🔑 관리자 비밀번호 변경';

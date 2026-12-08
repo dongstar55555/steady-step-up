@@ -49,6 +49,7 @@
     .btn-primary { background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo)); color: #fff; }
     .btn-green { background: var(--accent-green); color: #06281e; font-weight: 800; }
     .btn-amber { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4); color: #fbbf24; }
+    .btn-cyan { background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.4); color: #67e8f9; }
     .btn-rose { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
     .btn-ghost { background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-main); }
     .btn-full { width: 100%; padding: 13px; font-size: 15px; }
@@ -76,6 +77,7 @@
     .section-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--card-border); padding-bottom: 8px; flex-wrap: wrap; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     .form-group.full { grid-column: span 2; }
+    .grid-3-equal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 4px; }
     input, select, textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-main); padding: 9px 11px; border-radius: 8px; font-size: 13.5px; outline: none; }
     input:focus, select:focus { border-color: var(--accent-blue); }
@@ -86,7 +88,7 @@
     .ev-config-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .ev-check-lbl { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--text-main); cursor: pointer; margin: 0; }
     .ev-check-lbl input { width: 16px; height: 16px; accent-color: var(--accent-blue); }
-    .ev-inputs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ev-inputs-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     .macro-panel { background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08)); border: 1px solid rgba(59,130,246,0.35); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
     .macro-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -107,14 +109,26 @@
     .sc-bar-fill { height: 100%; border-radius: 99px; }
 
     .rx-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.06)); border: 1px solid rgba(99,102,241,0.35); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
-    .drill-card { background: rgba(9,13,22,0.8); border: 1px solid rgba(59,130,246,0.35); border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .drill-card { background: rgba(9,13,22,0.85); border: 1px solid rgba(59,130,246,0.35); border-radius: 10px; padding: 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .drill-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
     .drill-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-right: 6px; }
     .tag-iso { background: rgba(245,158,11,0.2); color: #fde047; }
     .tag-elastic { background: rgba(6,182,212,0.2); color: #67e8f9; }
     .tag-strength { background: rgba(99,102,241,0.22); color: #c7d2fe; }
-    .drill-title { font-size: 14.5px; font-weight: 800; color: var(--text-main); }
-    .drill-desc { font-size: 12.5px; color: var(--text-sub); margin-top: 5px; line-height: 1.55; }
-    .drill-dosage { background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 800; color: #fde047; white-space: nowrap; text-align: right; }
+    .drill-title { font-size: 15px; font-weight: 800; color: var(--text-main); }
+
+    /* 추천 해설 박스 */
+    .rec-commentary-box { background: rgba(59,130,246,0.07); border-left: 3px solid var(--accent-blue); border-radius: 6px; padding: 11px 13px; font-size: 12.5px; line-height: 1.6; }
+    .rec-commentary-badge { display: inline-block; font-size: 11.5px; font-weight: 800; color: #93c5fd; margin-bottom: 4px; }
+    .rec-commentary-item { color: #e2e8f0; margin-bottom: 4px; }
+    .rec-commentary-item:last-child { margin-bottom: 0; }
+    .rec-commentary-item strong { color: #fde047; }
+
+    /* 자가 세팅 및 일지 전송 바 */
+    .drill-custom-bar { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: 1.2fr 1.3fr auto; gap: 8px; align-items: end; }
+    .drill-custom-bar label { font-size: 11px; color: var(--text-sub); margin-bottom: 3px; }
+    .drill-custom-bar select, .drill-custom-bar input { padding: 7px 9px; font-size: 12.5px; }
+    .drill-action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .micro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
     .micro-day { background: rgba(9,13,22,0.75); border: 1px solid var(--card-border); border-radius: 8px; padding: 10px; font-size: 12px; }
@@ -140,14 +154,14 @@
     .guide-step-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.55; }
 
     .timer-box { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 16px; text-align: center; }
-    .timer-big { font-size: 40px; font-weight: 900; color: #34d399; font-variant-numeric: tabular-nums; margin: 10px 0; }
+    .timer-big { font-size: 42px; font-weight: 900; color: #34d399; font-variant-numeric: tabular-nums; margin: 10px 0; }
+    .timer-custom-row { display: flex; gap: 6px; margin-top: 10px; margin-bottom: 10px; }
 
     @media (max-width: 768px) { input, select, textarea { font-size: 16px; } }
-    @media (max-width: 700px) {
-      .form-grid, .ev-inputs-3 { grid-template-columns: 1fr; }
+    @media (max-width: 750px) {
+      .form-grid, .ev-inputs-2, .drill-custom-bar, .grid-3-equal { grid-template-columns: 1fr; }
       .form-group.full { grid-column: span 1; }
       .phase-steps { grid-template-columns: repeat(2, 1fr); }
-      .drill-card { flex-direction: column; }
     }
   </style>
 </head>
@@ -184,7 +198,7 @@
     <div class="admin-toolbar-btns">
       <button class="btn btn-ghost" onclick="openModal('teacher-guide-modal')">📘 운영 안내</button>
       <button class="btn btn-green" onclick="openStudentFormModal(null)">➕ 학생 즉시등록</button>
-      <button class="btn btn-primary" onclick="openStandardsModal()">📏 기본 배점표 수정</button>
+      <button class="btn btn-primary" onclick="openStandardsModal()">📏 기본 만점기준 수정</button>
       <button class="btn btn-amber" onclick="openSettingModal('joincode')">🔐 가입코드</button>
       <button class="btn btn-ghost" onclick="exportAllCSV()">📊 전체 성적·일지 CSV</button>
       <button class="btn btn-ghost" onclick="openSettingModal('admin')">🔑 관리자 비번</button>
@@ -199,14 +213,14 @@
       <div>
         <span class="badge">⚡ 9대 실기 종목 · 1년(52주) 5단계 주기화 · 오버커밍 아이소메트릭 & 탄성(SSC)</span>
         <h2>실기 만점 타겟 주기화 & 개인별 약점 정밀 보강 시스템</h2>
-        <p>입시생 가입 신청 후 <strong>교사·코치 승인</strong>이 완료되면, 목표 시험일(D-Day) 기준 <strong>1년 주기화 단계</strong>와 <strong>종목별 맞춤 드릴</strong>이 활성화됩니다.</p>
+        <p>입시생 가입 신청 후 <strong>교사·코치 승인</strong>이 완료되면, 목표 시험일(D-Day) 기준 <strong>1년 주기화 단계</strong>와 <strong>종목별 맞춤 처방 · 추천 해설</strong>이 활성화됩니다.</p>
       </div>
       <button class="btn btn-primary" style="padding:12px 18px;" onclick="openStudentFormModal(null)">➕ 입시생 가입 신청하기</button>
     </div>
 
     <div class="toolbar-row">
       <div class="search-box">
-        <input type="text" id="search-input" placeholder="🔍 아이디 검색 (관리자는 학번·이름 검색)..." oninput="renderStudentGrid()">
+        <input type="text" id="search-input" placeholder="🔍 아이디 검색 (관리자는 학년·반·번호·이름 검색)..." oninput="renderStudentGrid()">
       </div>
       <div style="font-size:13px; color:var(--text-sub);" id="student-count-label">등록 인원: 0명</div>
     </div>
@@ -288,9 +302,20 @@
           <div class="form-grid">
             <div><label>훈련 일자 *</label><input type="date" id="log-date" required></div>
             <div><label>훈련 종목 *</label><select id="log-event" required></select></div>
-            <div class="form-group full"><label>수행한 드릴 (아이소메트릭 / 탄성 / 근력 등) *</label><input type="text" id="log-drill" required></div>
-            <div><label>수행 강도 · 세트 · 휴식 *</label><input type="text" id="log-plan" required></div>
-            <div><label>체감 난이도 및 컨디션 (RIR / 느낌) *</label><input type="text" id="log-feel" placeholder="예: 자세 2개 여유(RIR 2), 탄성 반발감 좋음" required></div>
+            <div class="form-group full"><label>수행한 드릴 (아이소메트릭 / 탄성 / 근력 등) *</label><input type="text" id="log-drill" placeholder="예: [오버커밍 아이소메트릭] 도약 각도 120° 밀기" required></div>
+            <div>
+              <label>추천 강도·세트 빠른 선택 (선택 시 아래 칸 자동 반영)</label>
+              <select id="log-plan-preset" onchange="applyLogPreset()">
+                <option value="">-- 직접 입력 또는 아래 추천 프리셋 선택 --</option>
+                <option value="4~5초 최대전력 × 4세트 (휴식 2분 30초)">⭐ [아이소메트릭 추천] 4~5초 최대전력 × 4세트 (휴식 2분 30초)</option>
+                <option value="1~3세트 25초(70% 강도) → 4~5세트 4초(100% 최대전력), 휴식 2분">🔥 [복합 아이소메트릭] 1~3세트 25초 → 4~5세트 4초</option>
+                <option value="20~30초 중강도 버티기 × 3~4세트 (휴식 90초)">🛡️ [건 강화·근지구력] 20~30초 버티기 × 3~4세트</option>
+                <option value="5~6회 고속 반발 × 3~4세트 (휴식 2분)">🦘 [탄성·플라이오메트릭] 5~6회 고속 반발 × 3~4세트</option>
+                <option value="8~10회(3초 천천히 내리기) × 3~4세트 (휴식 90초)">💪 [기초·특화 근력] 8~10회 × 3~4세트 (휴식 90초)</option>
+              </select>
+            </div>
+            <div><label>수행 강도 · 세트 · 휴식 (직접 수정 가능) *</label><input type="text" id="log-plan" placeholder="예: 1~3세트 25초, 4~5세트 4초 (휴식 2분)" required></div>
+            <div class="form-group full"><label>체감 난이도 및 컨디션 (RIR / 느낌) *</label><input type="text" id="log-feel" placeholder="예: 자세 2개 여유(RIR 2), 탄성 반발감 좋음" required></div>
             <div class="form-group full"><label>자기 성찰 및 코치 피드백 메모</label><input type="text" id="log-memo" placeholder="도약 각도, 파울 여부, 다음 시간 보완할 점"></div>
           </div>
           <button type="submit" class="btn btn-primary btn-full">➕ 훈련 일지 누적 저장</button>
@@ -318,10 +343,10 @@
         <form onsubmit="addRecordEntry(event)" style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
           <div style="flex:1; min-width:130px;"><label>측정 날짜</label><input type="date" id="rec-date" required></div>
           <div style="flex:1; min-width:130px;"><label>새 측정 기록 (<span id="rec-unit">cm</span>)</label><input type="number" step="0.01" id="rec-val" required></div>
-          <button type="submit" class="btn btn-primary" style="padding:10px 16px;">➕ 기록 추가 & 만점 차이 재계산</button>
+          <button type="submit" class="btn btn-primary" style="padding:10px 16px;">➕ 기록 추가 & 달성률 재계산</button>
         </form>
         <table class="record-table">
-          <thead><tr><th>측정일</th><th>기록</th><th>목표 만점 기준</th><th>감점 판정</th><th>관리</th></tr></thead>
+          <thead><tr><th>측정일</th><th>기록</th><th>목표 만점 기준</th><th>만점 대비 현황</th><th>관리</th></tr></thead>
           <tbody id="rec-tbody"></tbody>
         </table>
       </div>
@@ -349,14 +374,23 @@
           <label>공개 아이디 (ID) * — 목록 카드 표시 별칭 (실명 비공개)</label>
           <input type="text" id="stu-loginid" placeholder="예: jump_master01" required>
         </div>
-        <div class="form-group"><label>학번 / 수험번호 * (관리자 승인·확인용)</label><input type="text" id="stu-num" placeholder="예: 30214" required></div>
-        <div class="form-group"><label>실명 * (관리자 승인·확인용)</label><input type="text" id="stu-name" placeholder="예: 김도약" required></div>
+
         <div class="form-group">
-          <label>성별 * / 소속 반</label>
-          <div style="display:flex; gap:6px;">
-            <select id="stu-gender" onchange="onFormGenderChange()"><option value="M">남학생</option><option value="F">여학생</option></select>
-            <input type="text" id="stu-class" placeholder="예: 3학년 체대입시반">
+          <label>학년 · 반 · 번호 * (관리자 승인·확인용)</label>
+          <div class="grid-3-equal">
+            <input type="number" id="stu-grade-num" min="1" max="3" placeholder="학년 (예: 3)" required>
+            <input type="number" id="stu-class-num" min="1" max="30" placeholder="반 (예: 2)" required>
+            <input type="number" id="stu-student-no" min="1" max="50" placeholder="번호 (예: 14)" required>
           </div>
+        </div>
+        <div class="form-group">
+          <label>실명 * (관리자 승인·확인용)</label>
+          <input type="text" id="stu-name" placeholder="예: 김도약" required>
+        </div>
+
+        <div class="form-group">
+          <label>성별 *</label>
+          <select id="stu-gender" onchange="onFormGenderChange()"><option value="M">남학생</option><option value="F">여학생</option></select>
         </div>
         <div class="form-group">
           <label>목표 실기 시험일 (D-Day · 1년 주기화 기준) *</label>
@@ -381,7 +415,7 @@
 
         <div class="form-group full">
           <label style="color:#60a5fa; font-size:13px; margin-bottom:6px;">🎯 응시 실기 종목 선택 및 개인별 목표 만점 기준·현재 기록 입력</label>
-          <p style="font-size:11.5px; color:var(--text-sub); margin-bottom:8px;">• 본인이 응시하는 종목만 체크하세요. 대학별 요강에 맞춰 <strong>만점 기준치</strong>와 <strong>1감 급간(단위 폭)</strong>을 자유롭게 수정할 수 있습니다.</p>
+          <p style="font-size:11.5px; color:var(--text-sub); margin-bottom:8px;">• 본인이 응시하는 종목만 체크한 뒤, 대학별 요강에 맞춘 <strong>목표 만점기준</strong>과 <strong>현재 기록</strong>을 입력하세요.</p>
           <div class="ev-config-list" id="ev-config-list"></div>
         </div>
 
@@ -397,18 +431,18 @@
   </div>
 </div>
 
-<!-- 2. 교사·코치 기본 배점표 일괄 수정 모달 -->
+<!-- 2. 교사·코치 기본 만점기준 일괄 수정 모달 -->
 <div class="modal-backdrop" id="standards-modal">
-  <div class="modal-box" style="max-width:650px;">
+  <div class="modal-box" style="max-width:600px;">
     <div class="modal-header">
-      <h3>📏 기본 표준 배점표(만점 기준 · 1감 급간) 일괄 관리</h3>
+      <h3>📏 기본 표준 만점 기준 일괄 관리</h3>
       <button class="modal-close" onclick="closeModal('standards-modal')">×</button>
     </div>
     <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">
-      신규 가입 학생에게 기본으로 채워지는 만점 기준치와 1감 급간을 수정할 수 있습니다. (개별 학생은 본인의 지망 대학에 맞춰 따로 수정할 수도 있습니다.)
+      신규 가입 학생에게 기본으로 채워지는 종목별 만점 기준치를 수정할 수 있습니다. (개별 학생은 본인의 지망 대학에 맞춰 따로 수정할 수도 있습니다.)
     </p>
     <div id="standards-edit-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
-    <button type="button" class="btn btn-green btn-full" onclick="saveDefaultStandards()">✅ 기본 배점표 저장하기</button>
+    <button type="button" class="btn btn-green btn-full" onclick="saveDefaultStandards()">✅ 기본 만점기준 저장하기</button>
   </div>
 </div>
 
@@ -422,7 +456,7 @@
     <div class="guide-step-card">
       <span class="guide-step-badge">STEP 1 · 가입 신청 및 선생님 승인</span>
       <div class="guide-step-title">1. 가입 신청 후 선생님 승인을 기다려 주세요</div>
-      <div class="guide-step-desc">• <strong>[➕ 입시생 가입 신청하기]</strong>에서 학번·실명과 응시 종목 기록을 제출하면 <strong>‘⏳ 교사 승인 대기’</strong> 상태로 등록됩니다.<br>• 선생님이 관리자 모드에서 <strong>[✅ 가입 승인]</strong>을 완료하시면 설정한 숫자 4자리 비밀번호로 로그인할 수 있습니다.</div>
+      <div class="guide-step-desc">• <strong>[➕ 입시생 가입 신청하기]</strong>에서 학년·반·번호·실명과 응시 종목 기록을 제출하면 <strong>‘⏳ 교사 승인 대기’</strong> 상태로 등록됩니다.<br>• 선생님이 관리자 모드에서 <strong>[✅ 가입 승인]</strong>을 완료하시면 설정한 숫자 4자리 비밀번호로 로그인할 수 있습니다.</div>
     </div>
     <div class="guide-step-card">
       <span class="guide-step-badge">STEP 2 · 1년(52주) 5단계 주기화 확인</span>
@@ -430,9 +464,9 @@
       <div class="guide-step-desc">• 목표 시험일까지 남은 기간에 따라 <strong>①해부학적 적응기 → ②기초 근력·근비대기 → ③파워·스피드 전환기 → ④실전 특화기 → ⑤실전 피킹기</strong> 중 현재 단계와 주간 스케줄이 자동 세팅됩니다.</div>
     </div>
     <div class="guide-step-card" style="margin-bottom:0;">
-      <span class="guide-step-badge">STEP 3 · 아이소메트릭 & 탄성(SSC) 훈련</span>
-      <div class="guide-step-title">3. 약점 구간별 정밀 보강 및 일지 누적</div>
-      <div class="guide-step-desc">• 움직이지 않는 바·벨트를 100% 전력으로 밀고 당기는 <strong>오버커밍 아이소메트릭</strong>과 용수철처럼 짧게 튕기는 <strong>탄성(플라이오메트릭) 훈련</strong>을 내 약점에 맞춰 수행하고 일지에 기록하세요.</div>
+      <span class="guide-step-badge">STEP 3 · 추천 해설 확인 & 자가 세팅</span>
+      <div class="guide-step-title">3. 추천 해설을 읽고 세트·시간을 조절해 훈련하기</div>
+      <div class="guide-step-desc">• 각 처방 카드의 <strong>⭐ 추천 해설</strong>에서 올바른 자세와 생리학적 원리를 확인하세요.<br>• 드롭다운에서 <strong>[⭐ 추천]</strong> 또는 <strong>[복합 피라미드(1~3세트 25초 → 4~5세트 4초)]</strong> 등을 고르거나 직접 수정한 뒤 <strong>[✅ 오늘 일지에 기록 →]</strong>을 누르면 자동 기록됩니다.</div>
     </div>
   </div>
 </div>
@@ -447,31 +481,37 @@
     <div class="guide-step-card">
       <span class="guide-step-badge" style="background:rgba(245,158,11,0.2); color:#fbbf24;">가입 승인 및 보안 관리</span>
       <div class="guide-step-title">1. 학생 가입 신청 검토 및 [✅ 가입 승인]</div>
-      <div class="guide-step-desc">• 학생이 가입 신청을 제출하면 대시보드 맨 앞에 <strong>노란색 테두리(⏳ 승인 대기)</strong> 카드로 표시됩니다. 학번과 실명을 확인하신 뒤 <strong>[✅ 가입 승인]</strong> 버튼을 누르면 정식 계정이 활성화됩니다.<br>• 학생이 비밀번호를 잊어버린 경우 카드 하단의 <strong>[🔑 비번초기화]</strong> 버튼으로 즉시 초기화할 수 있습니다.</div>
+      <div class="guide-step-desc">• 학생이 가입 신청을 제출하면 대시보드 맨 앞에 <strong>노란색 테두리(⏳ 승인 대기)</strong> 카드로 표시됩니다. 학년·반·번호와 실명을 확인하신 뒤 <strong>[✅ 가입 승인]</strong> 버튼을 누르면 정식 계정이 활성화됩니다.<br>• 학생이 비밀번호를 잊어버린 경우 카드 하단의 <strong>[🔑 비번초기화]</strong> 버튼으로 즉시 초기화할 수 있습니다.</div>
     </div>
     <div class="guide-step-card" style="margin-bottom:0;">
-      <span class="guide-step-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">기준표 수정 및 데이터 백업·파기</span>
-      <div class="guide-step-title">2. 배점표 일괄 수정 및 CSV 추출</div>
-      <div class="guide-step-desc">• <strong>[📏 기본 배점표 수정]</strong>에서 대표 만점 기준과 급간을 수정할 수 있으며, <strong>[📊 전체 성적·일지 CSV]</strong>로 전체 학생 기록을 엑셀로 저장할 수 있습니다.</div>
+      <span class="guide-step-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">추천 해설 활용 및 기준표 관리</span>
+      <div class="guide-step-title">2. 추천 해설 기반 지도 및 CSV 백업</div>
+      <div class="guide-step-desc">• 각 종목의 <strong>⭐ 추천 해설</strong>에 포함된 <strong>현장 지도 포인트</strong>를 참고해 학생의 자세와 파울을 교정해 주세요.<br>• <strong>[📏 기본 만점기준 수정]</strong>에서 대표 만점 기준을 수정할 수 있으며, <strong>[📊 전체 성적·일지 CSV]</strong>로 전체 학생 기록을 엑셀로 저장할 수 있습니다.</div>
     </div>
   </div>
 </div>
 
 <!-- 5. 아이소메트릭 · 휴식 타이머 모달 -->
 <div class="modal-backdrop" id="timer-modal">
-  <div class="modal-box" style="max-width:440px;">
+  <div class="modal-box" style="max-width:460px;">
     <div class="modal-header">
       <h3>⏱️ 현장 훈련 타이머 (아이소메트릭 수축 · 세트 휴식)</h3>
       <button class="modal-close" onclick="stopTimer(); closeModal('timer-modal')">×</button>
     </div>
     <div class="timer-box">
-      <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:4px;" id="timer-mode-label">원하는 시간 버튼을 누르면 카운트다운이 시작됩니다.</div>
+      <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:4px;" id="timer-mode-label">목적에 맞는 시간 버튼을 누르거나 직접 초(sec)를 입력하세요.</div>
       <div class="timer-big" id="timer-display">00.0</div>
-      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:10px;">
-        <button type="button" class="btn btn-amber" onclick="startCountdown(4, '⚡ 오버커밍 아이소메트릭 (4초 최대 전력 수축!)')">⚡ 아이소메트릭 4초</button>
-        <button type="button" class="btn btn-amber" onclick="startCountdown(5, '⚡ 오버커밍 아이소메트릭 (5초 최대 전력 수축!)')">⚡ 아이소메트릭 5초</button>
-        <button type="button" class="btn btn-primary" onclick="startCountdown(60, '⏱️ 기초 근력 세트 간 휴식 (60초)')">⏱️ 휴식 1분 (60초)</button>
-        <button type="button" class="btn btn-green" onclick="startCountdown(150, '🔋 신경계(CNS) 완전 회복 휴식 (2분 30초)')">🔋 완전 휴식 2분30초</button>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:8px;">
+        <button type="button" class="btn btn-amber" onclick="startCountdown(4, '⚡ 최대 근력 아이소메트릭 (4초 100% 전력 수축)')">⚡ 최대근력 4초</button>
+        <button type="button" class="btn btn-amber" onclick="startCountdown(5, '⚡ 최대 근력 아이소메트릭 (5초 100% 전력 수축)')">⚡ 최대근력 5초</button>
+        <button type="button" class="btn btn-cyan" onclick="startCountdown(20, '🛡️ 건 강화·지구력 아이소메트릭 (20초 자세 유지)')">🛡️ 버티기 20초</button>
+        <button type="button" class="btn btn-cyan" onclick="startCountdown(30, '🛡️ 건 강화·코어 안정화 아이소메트릭 (30초 버티기)')">🛡️ 버티기 30초</button>
+        <button type="button" class="btn btn-primary" onclick="startCountdown(60, '⏱️ 기초 근력·근지구력 세트 간 휴식 (60초)')">⏱️ 휴식 1분 (60초)</button>
+        <button type="button" class="btn btn-green" onclick="startCountdown(150, '🔋 신경계(CNS) 완전 회복 휴식 (2분 30초)')">🔋 완전휴식 2분30초</button>
+      </div>
+      <div class="timer-custom-row">
+        <input type="number" id="custom-timer-sec" min="1" max="600" placeholder="직접 초(sec) 입력 (예: 15, 25, 45)">
+        <button type="button" class="btn btn-primary" style="white-space:nowrap;" onclick="startCustomCountdown()">▶ 직접 시작</button>
       </div>
       <button type="button" class="btn btn-ghost" style="width:100%;" onclick="stopTimer()">⏹ 정지 / 초기화</button>
     </div>
@@ -522,43 +562,79 @@
   const isCloud = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
   const sb = isCloud ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-  /* ==================== 1. 9대 실기 종목 메타 & 기본 배점 기준 ==================== */
+  /* ==================== 1. 9대 실기 종목 메타 & 기본 만점 기준 ==================== */
   const EVENTS_META = {
-    longjump:  { name: "제자리멀리뛰기", unit: "cm", dir: "max", specs: ["일반 규격"], M: { max: 285, step: 3 }, F: { max: 235, step: 3 } },
-    sargent:   { name: "서전트 점프", unit: "cm", dir: "max", specs: ["일반 규격"], M: { max: 72, step: 2 }, F: { max: 54, step: 2 } },
-    medball:   { name: "메디신볼 던지기", unit: "m", dir: "max", specs: ["남 3kg / 여 2kg", "남 4kg / 여 3kg"], M: { max: 11.5, step: 0.3 }, F: { max: 8.5, step: 0.3 } },
-    shuttle:   { name: "왕복달리기", unit: "초", dir: "min", specs: ["10m 왕복", "20m 왕복"], M: { max: 9.2, step: 0.2 }, F: { max: 10.4, step: 0.2 } },
-    zigzag:    { name: "지그재그 달리기", unit: "초", dir: "min", specs: ["표준 코스"], M: { max: 15.2, step: 0.3 }, F: { max: 16.8, step: 0.3 } },
-    backstr:   { name: "배근력", unit: "kg", dir: "max", specs: ["일반 규격"], M: { max: 185, step: 5 }, F: { max: 120, step: 5 } },
-    grip:      { name: "악력", unit: "kg", dir: "max", specs: ["일반 규격"], M: { max: 56, step: 2 }, F: { max: 36, step: 2 } },
-    situp:     { name: "윗몸일으키기", unit: "회", dir: "max", specs: ["60초 일반", "60초 교차"], M: { max: 68, step: 2 }, F: { max: 56, step: 2 } },
-    sitreach:  { name: "좌전굴", unit: "cm", dir: "max", specs: ["일반 규격"], M: { max: 24, step: 1.5 }, F: { max: 27, step: 1.5 } }
+    longjump:  { name: "제자리멀리뛰기", unit: "cm", dir: "max", specs: ["일반 규격"], M: { max: 285 }, F: { max: 235 } },
+    sargent:   { name: "서전트 점프", unit: "cm", dir: "max", specs: ["일반 규격"], M: { max: 72 }, F: { max: 54 } },
+    medball:   { name: "메디신볼 던지기", unit: "m", dir: "max", specs: ["남 3kg / 여 2kg", "남 4kg / 여 3kg"], M: { max: 11.5 }, F: { max: 8.5 } },
+    shuttle:   { name: "왕복달리기", unit: "초", dir: "min", specs: ["10m 왕복", "20m 왕복"], M: { max: 9.2 }, F: { max: 10.4 } },
+    zigzag:    { name: "지그재그 달리기", unit: "초", dir: "min", specs: ["표준 코스"], M: { max: 15.2 }, F: { max: 16.8 } },
+    backstr:   { name: "배근력", unit: "kg", dir: "max", specs: ["일반 규격"], M: { max: 185 }, F: { max: 120 } },
+    grip:      { name: "악력", unit: "kg", dir: "max", specs: ["일반 규격"], M: { max: 56 }, F: { max: 36 } },
+    situp:     { name: "윗몸일으키기", unit: "회", dir: "max", specs: ["60초 일반", "60초 교차"], M: { max: 68 }, F: { max: 56 } },
+    sitreach:  { name: "좌전굴", unit: "cm", dir: "max", specs: ["일반 규격"], M: { max: 24 }, F: { max: 27 } }
   };
 
   let defaultStandards = JSON.parse(JSON.stringify(EVENTS_META));
 
-  /* ==================== 2. 종목별 약점 & 아이소메트릭·탄성 처방 DB ==================== */
+  /* ==================== 2. 종목별 약점 & 전문가 추천 해설 DB ==================== */
   const WEAKNESS_DB = {
     longjump: [
       { id: "lj_takeoff", label: "도약 순간 지면 반발력 부족 (무릎·발목 튕김 약함)",
         desc: "도약 시 엉덩이가 주저앉아 접지 시간이 길어지는 유형입니다. 무릎 각도 120°에서의 폭발적 신전력과 아킬레스건 탄성 반발(SSC)을 동시에 키워야 합니다.",
         drills: [
-          { tag: "iso", tagTxt: "오버커밍 아이소메트릭", name: "도약 각도(무릎 120°) 스미스머신/스트랩 100% 전력 밀기", detail: "움직이지 않는 바를 발바닥 전체로 지면을 뚫듯이 4초간 100% 전력 밀기 (Overcoming Isometric · 최대 운동단위 동원)" },
-          { tag: "elastic", tagTxt: "탄성 훈련 (SSC)", name: "발목 튐(Pogo Jump) & 낮은 허들 연속 넘기", detail: "무릎을 굽히지 않고 아킬레스건을 용수철처럼 짧고 빠르게 튕겨 지면 접지 시간 최소화 (신장-단축 주기 · SSC)" }
+          {
+            tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 4,
+            name: "도약 각도(무릎 120°) 스미스머신/스트랩 100% 전력 밀기",
+            how: "실제 제멀 도약 직전 자세(무릎 각도 115~125°, 상체 30° 전경)로 바 아래에 서서, 발바닥 전체로 지면을 뚫듯이 천장 방향으로 100% 전력으로 밀어냅니다.",
+            science: "최대 의지 등척성 수축은 5초가 지나면 신경계 피로로 출력이 급감하므로 4~5초간 짧고 강하게 끊어 치는 것이 최대 근력(1RM)과 발현력(RFD)에 가장 효과적입니다. 힘줄(건) 보호가 필요한 경우 1~3세트는 25초간 70% 강도로 버틴 뒤 4~5세트에 4초 최대 전력을 수행하세요.",
+            cue: "교사 체크포인트: 무릎이 안쪽으로 모이지 않고 발끝 방향과 일치하는지, 허리가 꺾이지 않고 복압이 유지되는지 확인하세요."
+          },
+          {
+            tag: "elastic", tagTxt: "탄성 훈련 (SSC)", timerSec: 20,
+            name: "발목 튐(Pogo Jump) & 낮은 허들 연속 넘기",
+            how: "무릎을 깊게 굽히지 않고 발목의 탄성만을 이용해 용수철처럼 제자리 또는 낮은 허들을 연속으로 짧게 튕겨 넘습니다.",
+            science: "아킬레스건의 신장-단축 주기(SSC)를 활성화해 지면 접지 시간(0.2초 이내)을 줄이고 반발 에너지를 극대화합니다. 피로 누적 시 탄성이 떨어지므로 5~6회 이내로 끊어서 수행합니다.",
+            cue: "교사 체크포인트: 발뒤꿈치가 바닥에 쿵 닿지 않고 앞발볼로 가볍고 경쾌한 소리를 내며 튕기는지 관찰하세요."
+          }
         ]
       },
       { id: "lj_swing", label: "팔 스윙·반동 타이밍 불일치 및 상체 숙임",
         desc: "팔을 뒤에서 앞으로 휘두르는 반동 에너지가 하체 도약과 따로 놀아 비거리를 손해 보는 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "탄성·반동 협응", name: "카운터무브먼트 스윙 점프 (CMJ) + 박스 착지", detail: "팔을 뒤로 강하게 당겼다가 45도 위쪽으로 낚아채며 용수철처럼 반동을 이용해 뛰어오르기 (SSC)" },
-          { tag: "strength", tagTxt: "코어·고관절 신전", name: "케틀벨/덤벨 45도 폭발적 스윙", detail: "3초간 천천히 버티며 엉덩이를 뒤로 뺐다가(원심성 수축), 고관절을 폭발적으로 펴며 상체 세우기" }
+          {
+            tag: "elastic", tagTxt: "탄성·반동 협응", timerSec: 20,
+            name: "카운터무브먼트 스윙 점프 (CMJ) + 박스 착지",
+            how: "양팔을 머리 위로 들었다가 뒤로 강하게 스윙하며 앉음과 동시에 멈추지 않고 45도 앞위쪽으로 팔을 낚아채며 도약합니다.",
+            science: "상체 팔 스윙의 관성 에너지를 하체 지면 반발력에 합산시키면 도약 속도가 10~15% 증가합니다.",
+            cue: "교사 체크포인트: 앉은 자세에서 멈칫거리지 않고 스윙과 점프가 한 박자로 연결되는지 지도하세요."
+          },
+          {
+            tag: "strength", tagTxt: "코어·고관절 신전", timerSec: 30,
+            name: "케틀벨/덤벨 45도 폭발적 스윙",
+            how: "양발을 어깨너비로 벌리고 3초간 천천히 버티며 엉덩이를 뒤로 뺐다가(원심성 수축), 고관절을 폭발적으로 펴며 무게를 가슴 높이까지 띄웁니다.",
+            science: "도약의 주동근인 대둔근과 햄스트링의 수평 추진력을 강화해 멀리 뻗어 나가는 각도를 만들어 줍니다.",
+            cue: "교사 체크포인트: 팔 힘으로 들어 올리지 않고 엉덩이를 앞으로 강하게 조이는 힘으로 스윙하도록 지도하세요."
+          }
         ]
       },
       { id: "lj_landing", label: "공중 무릎 당기기 및 착지 발 뻗기 부족",
         desc: "도약 후 공중에서 다리가 빨리 떨어져 기록이 5~10cm 이상 손실되는 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "탄성·공중 자세", name: "턱 점프 (Tuck Jump · 공중 무릎 가슴 당기기)", detail: "도약 최고점에서 무릎을 가슴 쪽으로 빠르게 당긴 뒤 착지 직전 발뒤꿈치를 앞으로 뻗는 타이밍 훈련" },
-          { tag: "strength", tagTxt: "복근·햄스트링 제어", name: "행잉 니레이즈 & 노르딕 햄스트링 버티기", detail: "착지 순간 엉덩이가 뒤로 빠지지 않도록 햄스트링에서 3초간 천천히 버티는 힘(원심성 수축) 강화" }
+          {
+            tag: "elastic", tagTxt: "탄성·공중 자세", timerSec: 20,
+            name: "턱 점프 (Tuck Jump · 공중 무릎 가슴 당기기)",
+            how: "제자리에서 힘껏 뛰어오른 최고점에서 양 무릎을 가슴 쪽으로 빠르게 당겼다가 착지 직전 발을 펴서 사뿐히 착지합니다.",
+            science: "공중 체공 시간 동안 고관절 굴곡근과 복직근의 빠른 수축 속도를 길러 착지 거리를 5~10cm 추가로 확보합니다.",
+            cue: "교사 체크포인트: 상체가 뒤로 젖혀지지 않고 무릎이 명치 높이까지 빠르게 올라오는지 확인하세요."
+          },
+          {
+            tag: "strength", tagTxt: "복근·햄스트링 제어", timerSec: 30,
+            name: "행잉 니레이즈 & 노르딕 햄스트링 버티기",
+            how: "철봉에 매달려 무릎을 가슴까지 당긴 뒤 3초간 천천히 내리거나, 파트너가 발목을 잡은 상태에서 상체를 3초간 버티며 앞으로 기울입니다.",
+            science: "착지 순간 엉덩이가 뒤로 주저앉는 파울을 막기 위해 햄스트링의 원심성 버티기 근력을 강화합니다.",
+            cue: "교사 체크포인트: 반동을 쓰지 않고 복근과 허벅지 뒤쪽의 긴장을 유지하며 천천히 내려오게 지도하세요."
+          }
         ]
       }
     ],
@@ -566,15 +642,39 @@
       { id: "sj_rebound", label: "반동 전환 속도 저하 (앉았다 일어나는 시간 길어짐)",
         desc: "제자리에서 깊게 앉았다가 멈칫한 뒤 점프하여 탄성 에너지를 잃어버리는 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "탄성 훈련 (SSC)", name: "깊이 점프 (Depth Jump · 30~40cm 박스 떨어졌다 즉시 도약)", detail: "박스에서 내려와 바닥에 닿자마자 0.2초 이내에 용수철처럼 수직으로 튕겨 오르기 (신장-단축 주기)" },
-          { tag: "iso", tagTxt: "오버커밍 아이소메트릭", name: "하프 스쿼트 각도 4초 전력 밀기 + 즉시 수직 점프 (PAP)", detail: "움직이지 않는 바를 4초간 100% 전력으로 민 뒤 30초 휴식 후 최대 수직 점프 수행 (활성화 후 증강)" }
+          {
+            tag: "elastic", tagTxt: "탄성 훈련 (SSC)", timerSec: 20,
+            name: "깊이 점프 (Depth Jump · 30~40cm 박스 떨어졌다 즉시 도약)",
+            how: "30~40cm 박스 위에서 가볍게 걸어 내려와 양발이 바닥에 닿자마자 0.2초 이내에 용수철처럼 수직으로 최고점까지 튕겨 오릅니다.",
+            science: "하강 시 발생하는 큰 신장성 부하를 즉각적인 탄성 반발(SSC)로 전환해 순수 수직 점프 높이를 끌어올립니다.",
+            cue: "교사 체크포인트: 박스 위에서 위로 뛰지 말고 그대로 떨어지며, 착지 소리가 작고 짧게 나도록 지도하세요."
+          },
+          {
+            tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 4,
+            name: "하프 스쿼트 각도 4초 전력 밀기 + 즉시 수직 점프 (PAP)",
+            how: "무릎 각도 110°에서 움직이지 않는 바를 4초간 100% 전력으로 민 뒤 30~45초 휴식 후 최대 수직 점프를 3회 연속 수행합니다.",
+            science: "활성화 후 증강(PAP) 원리에 의해 고강도 등척성 수축 직후 운동신경 흥분도가 높아져 평소보다 더 높이 뛸 수 있습니다.",
+            cue: "교사 체크포인트: 바를 밀 때 숨을 참아 얼굴이 붉어지지 않도록 짧게 '츠-' 하고 호흡을 뱉으며 밀게 하세요."
+          }
         ]
       },
       { id: "sj_power", label: "하체 최대 신전 근력 부족",
         desc: "반동 타이밍은 좋으나 지면을 밀어내는 절대적인 하체 근력 출력이 부족한 유형입니다.",
         drills: [
-          { tag: "strength", tagTxt: "하체 근력", name: "바벨/고블릿 스쿼트 (점프 특화 템포)", detail: "내 최대 무게의 75~85% (75~85% 1RM)로 3초간 천천히 내려갔다가(원심성 수축) 최대한 빠르게 일어나기" },
-          { tag: "elastic", tagTxt: "탄성·수직 파워", name: "가중 점프 스쿼트 (Weighted Jump Squat)", detail: "내 최대 무게의 20~30% 가벼운 부하를 지고 바른 자세로 2개 더 할 수 있을 정도(RIR 2)로 연속 도약" }
+          {
+            tag: "strength", tagTxt: "하체 근력", timerSec: 30,
+            name: "바벨/고블릿 스쿼트 (점프 특화 템포)",
+            how: "내 최대 무게의 75~85% 무게를 짊어지고 3초간 천천히 내려갔다가(원심성 수축) 바닥에서 멈추지 않고 최대한 빠르게 일어납니다.",
+            science: "수직 도약의 절대 엔진인 대퇴사두근과 대둔근의 단면적과 근신경 동원 능력을 키웁니다.",
+            cue: "교사 체크포인트: 내려갈 때 3초 카운트를 직접 세어주시고, 일어날 때만 폭발적 속도를 내도록 지도하세요."
+          },
+          {
+            tag: "elastic", tagTxt: "탄성·수직 파워", timerSec: 20,
+            name: "가중 점프 스쿼트 (Weighted Jump Squat)",
+            how: "체중의 20~30% 가벼운 덤벨이나 바벨을 들고 하프 스쿼트 깊이에서 수직으로 최대한 높이 점프합니다.",
+            science: "근력과 스피드의 중간 영역(파워 존)을 자극해 실제 체중만으로 점프할 때 가속도를 높여줍니다.",
+            cue: "교사 체크포인트: 착지 시 무릎과 발목으로 충격을 부드럽게 흡수한 뒤 다음 점프를 이어가게 하세요."
+          }
         ]
       }
     ],
@@ -582,15 +682,39 @@
       { id: "mb_chain", label: "하체·골반의 힘이 상체로 연결되지 않음 (팔로만 던짐)",
         desc: "하체 지면 반발력과 코어 신전(활시위 탄성) 없이 어깨와 팔 힘으로만 던져 비거리가 정체된 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "상체 탄성 훈련 (SSC)", name: "메디신볼 오버헤드 바운스 & 즉각 투사 (Plyo Throw)", detail: "공을 머리 뒤로 젖혀 가슴·복근을 활시위처럼 늘린 직후 반동을 이용해 45도 각도로 폭발적 투사" },
-          { tag: "iso", tagTxt: "오버커밍 아이소메트릭", name: "투사 직전 자세(오버헤드 신전 각도) 벽/스트랩 4초 전력 당기기", detail: "코어와 광배근이 최대로 늘어난 각도에서 움직이지 않는 스트랩을 4초간 100% 전력으로 당기기" }
+          {
+            tag: "elastic", tagTxt: "상체 탄성 훈련 (SSC)", timerSec: 20,
+            name: "메디신볼 오버헤드 바운스 & 즉각 투사 (Plyo Throw)",
+            how: "발뒤꿈치를 들고 공을 머리 뒤로 크게 젖혀 가슴과 복근을 활시위처럼 늘린 직후, 반동을 이용해 45도 전방으로 폭발적으로 던집니다.",
+            science: "흉근·광배근·복직근의 탄성 에너지를 공의 투사 속도로 전환하는 전신 운동사슬(Kinetic Chain) 협응 훈련입니다.",
+            cue: "교사 체크포인트: 공을 뒤로 젖혔을 때 멈추지 않고, 발끝-골반-복근-팔꿈치 순서로 채찍처럼 휘두르게 지도하세요."
+          },
+          {
+            tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 4,
+            name: "투사 직전 자세(오버헤드 신전 각도) 스트랩 4초 전력 당기기",
+            how: "공을 던지기 직전 활처럼 몸을 젖힌 자세에서 뒤에 고정된 탄력 밴드나 스트랩을 4초간 100% 전력으로 앞으로 당깁니다.",
+            science: "신장된 상태에서의 등척성 수축은 실제 투사 시작 구간의 폭발적 가속력을 크게 향상시킵니다.",
+            cue: "교사 체크포인트: 허리 과신전으로 통증이 생기지 않도록 복부에 힘을 준 상태에서 당기도록 지도하세요."
+          }
         ]
       },
       { id: "mb_core", label: "복근·광배근 폭발적 수축력 부족",
         desc: "던지는 순간 상체가 뒤로 꺾이거나 마지막 손끝 스냅(팔로우 스루) 힘이 약한 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "탄성 슬램 훈련", name: "메디신볼 바닥 내리치기 (Overhead Slam)", detail: "발뒤꿈치까지 몸을 최대로 폈다가 복근과 광배근을 한 번에 접으며 바닥에 강하게 내리치기" },
-          { tag: "strength", tagTxt: "상지·코어 근력", name: "풀오버 & 아브 휠 롤아웃 (Ab-Wheel)", detail: "팔을 뻗은 상태에서 3초간 천천히 버티며 늘렸다가(원심성 수축) 복근 힘으로 당겨오기" }
+          {
+            tag: "elastic", tagTxt: "탄성 슬램 훈련", timerSec: 20,
+            name: "메디신볼 바닥 내리치기 (Overhead Slam)",
+            how: "공을 머리 위로 높이 들어 몸 전체를 최대로 폈다가, 복근과 광배근을 한 번에 접으며 발 앞쪽 바닥에 강하게 내리칩니다.",
+            science: "상체 전면을 빠르게 접어주는 탄성 수축력을 길러 투사 마지막 순간의 스냅과 공의 회전력을 높입니다.",
+            cue: "교사 체크포인트: 팔만 내리지 말고 상체를 함께 숙이며 체중을 실어 내리치도록 지도하세요."
+          },
+          {
+            tag: "strength", tagTxt: "상지·코어 근력", timerSec: 30,
+            name: "덤벨 풀오버 & 아브 휠 롤아웃 (Ab-Wheel)",
+            how: "벤치에 누워 덤벨을 머리 뒤로 3초간 천천히 내리며 광배근·흉근을 늘렸다가(원심성 수축) 폭발적으로 가슴 위로 당겨옵니다.",
+            science: "메디신볼 투사의 핵심 주동근인 광배근과 전거근의 최대 근력을 강화합니다.",
+            cue: "교사 체크포인트: 팔꿈치가 과도하게 벌어지지 않게 유지하며 광배근이 늘어나는 느낌에 집중시키세요."
+          }
         ]
       }
     ],
@@ -598,8 +722,20 @@
       { id: "sh_decel", label: "턴 지점 급감속 및 방향 전환(COD) 느림",
         desc: "달리는 속도는 빠르지만 반환점 앞에서 브레이크가 늦게 걸려 턴 동작에서 0.3초 이상 손해 보는 유형입니다.",
         drills: [
-          { tag: "iso", tagTxt: "오버커밍 아이소메트릭", name: "사이드 런지 감속 자세 4초 버티기 & 지면 밀기", detail: "턴 지점처럼 무게중심을 낮춘 외발 런지 자세에서 지면을 바깥쪽으로 4초간 100% 전력으로 밀어내기" },
-          { tag: "elastic", tagTxt: "횡방향 탄성 (SSC)", name: "스케이터 바운드 (좌우 외발 튕기기) & 5m 왕복 턴 드릴", detail: "한 발 착지 후 멈추지 않고 용수철처럼 반대 방향으로 즉시 튕겨 나가는 감속-재가속 훈련" }
+          {
+            tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 4,
+            name: "사이드 런지 감속 자세 4초 버티기 & 지면 밀기",
+            how: "반환점 턴 자세처럼 무게중심을 낮춘 외발 런지 자세에서 바깥쪽 발로 지면을 옆으로 4초간 100% 전력으로 밀어냅니다.",
+            science: "방향 전환 시 체중을 받아내는 감속 지지력(Braking Force)과 재출발 추진력을 동시에 키웁니다.",
+            cue: "교사 체크포인트: 상체가 바깥으로 쏠리지 않고 진행 방향 안쪽으로 미리 기울어져 있는지 확인하세요."
+          },
+          {
+            tag: "elastic", tagTxt: "횡방향 탄성 (SSC)", timerSec: 20,
+            name: "스케이터 바운드 (좌우 외발 튕기기) & 5m 왕복 턴 드릴",
+            how: "한 발로 옆으로 착지하자마자 멈추지 않고 용수철처럼 반대 방향으로 즉시 튕겨 나가는 동작을 반복합니다.",
+            science: "횡방향 신장-단축 주기(SSC)를 발달시켜 반환점 터치 후 첫 발 스텝 속도를 단축합니다.",
+            cue: "교사 체크포인트: 발바닥 전체가 아닌 앞발볼 안쪽 엣지로 지면을 밀고 나가도록 지도하세요."
+          }
         ]
       }
     ],
@@ -607,8 +743,20 @@
       { id: "zz_corner", label: "코너링 시 중심이 높아 바깥으로 밀려남",
         desc: "콘을 돌 때 상체가 꼿꼿이 서서 원심력을 이기지 못하고 회전 반경이 커지는 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "다방향 탄성 스텝", name: "래더(사다리) 고속 스텝 & 콘 8자 회전 드릴", detail: "발뒤꿈치를 들고 발볼의 탄성(SSC)을 이용해 지면 접지 시간을 최소화하며 코너 안쪽으로 몸 기울이기" },
-          { tag: "strength", tagTxt: "하체 외측·발목 안정", name: "코사크 스쿼트 & 외발 밸런스 터치", detail: "낮은 자세에서 좌우로 체중을 이동하며 3초간 천천히 버티기(원심성 수축)로 코너링 지지력 강화" }
+          {
+            tag: "elastic", tagTxt: "다방향 탄성 스텝", timerSec: 20,
+            name: "래더(사다리) 고속 스텝 & 콘 8자 회전 드릴",
+            how: "발뒤꿈치를 들고 발볼의 탄성(SSC)을 이용해 지면 접지 시간을 최소화하며 콘에 최대한 붙어 8자로 회전합니다.",
+            science: "발목의 횡방향 강성(Stiffness)과 민첩한 스텝 전환 능력을 높여 코너링 로스를 줄입니다.",
+            cue: "교사 체크포인트: 시선이 발밑이 아닌 다음 회전할 콘을 미리 바라보도록 지도하세요."
+          },
+          {
+            tag: "strength", tagTxt: "하체 외측·발목 안정", timerSec: 30,
+            name: "코사크 스쿼트 & 외발 밸런스 터치",
+            how: "다리를 넓게 벌리고 한쪽 무릎을 굽혀 3초간 천천히 내려가며(원심성 수축) 낮은 자세를 유지한 채 좌우로 체중을 이동합니다.",
+            science: "중둔근과 내전근의 협응력을 강화해 급격한 코너링에서도 무릎과 발목이 흔들리지 않게 지지합니다.",
+            cue: "교사 체크포인트: 굽힌 쪽 발뒤꿈치가 바닥에서 뜨지 않도록 고관절을 뒤로 빼며 앉게 하세요."
+          }
         ]
       }
     ],
@@ -616,8 +764,20 @@
       { id: "bs_pull", label: "당기기 각도(상체 30° 전경)에서 순간 최대 출력 부족",
         desc: "배근력계는 실제로 움직이지 않는 등척성 측정이므로, 특정 각도에서 신경계를 100% 동원하는 훈련이 필수입니다.",
         drills: [
-          { tag: "iso", tagTxt: "오버커밍 아이소메트릭", name: "배근력 측정 각도(상체 30° 기울임) 핀 풀 4초 전력 당기기", detail: "안전핀에 걸린 바벨 또는 스트랩을 실제 배근력 측정 자세와 똑같이 잡고 4~5초간 100% 전력으로 당기기" },
-          { tag: "strength", tagTxt: "후면 사슬 최대 근력", name: "루마니안 데드리프트 & 백 익스텐션", detail: "내 최대 무게의 80~85% (80~85% 1RM)로 기립근과 엉덩이를 단단히 고정하고 바른 자세로 2개 여유(RIR 2) 수행" }
+          {
+            tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 5,
+            name: "배근력 측정 각도(상체 30° 기울임) 핀 풀 4~5초 전력 당기기",
+            how: "안전핀에 걸려 움직이지 않는 바벨 또는 스트랩을 실제 배근력 측정 자세(무릎 펴고 상체 30° 기울임)로 잡고 4~5초간 100% 전력으로 당깁니다.",
+            science: "배근력 측정 자체가 등척성 수축이므로, 실제 측정 관절 각도와 동일한 위치에서 오버커밍 아이소메트릭을 수행하면 신경계 동원 효율이 극대화됩니다.",
+            cue: "교사 체크포인트: 허리가 둥글게 말리지 않고 가슴을 편 상태에서 하체와 기립근이 동시에 힘을 쓰는지 확인하세요."
+          },
+          {
+            tag: "strength", tagTxt: "후면 사슬 최대 근력", timerSec: 30,
+            name: "루마니안 데드리프트 & 백 익스텐션",
+            how: "내 최대 무게의 80~85% 바벨을 잡고 척추를 곧게 편 채 3초간 천천히 내렸다가(원심성 수축) 엉덩이와 기립근 힘으로 당겨 올립니다.",
+            science: "척추기립근·대둔근·햄스트링(후면 사슬)의 절대 근력을 키워 배근력 기록의 상한선을 높입니다.",
+            cue: "교사 체크포인트: 바벨이 허벅지와 정강이에서 멀어지지 않고 몸에 스치듯 오르내리게 지도하세요."
+          }
         ]
       }
     ],
@@ -625,8 +785,20 @@
       { id: "gr_crush", label: "악력기 파지 순간 최대 악력(충동력) 부족",
         desc: "손가락 첫마디 걸기 타이밍과 전완근의 순간 수축 강도가 부족한 유형입니다.",
         drills: [
-          { tag: "iso", tagTxt: "오버커밍 아이소메트릭", name: "고강도 악력기/두꺼운 바 5초 최대 악력 쥐기", detail: "최대 저항 악력기를 끝까지 쥔 상태에서 5초간 100% 전력으로 쥐어짜기 (전완 신경계 동원 극대화)" },
-          { tag: "strength", tagTxt: "전완·손가락 근력", name: "플레이트 핀치 홀드 & 리스트 컬", detail: "원판을 손가락 끝으로 집어 들고 버티며 손가락 굴곡근의 버티는 힘(원심성 수축) 강화" }
+          {
+            tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 5,
+            name: "고강도 악력기/두꺼운 바 5초 최대 악력 쥐기",
+            how: "본인 한계 수준의 고강도 악력기를 손가락 둘째 마디에 정확히 걸고 5초간 100% 전력으로 쥐어짭니다.",
+            science: "전완 굴곡근의 고역치 운동단위를 순간적으로 동원해 측정기 눈금을 밀어 올리는 최대 파지력을 향상시킵니다.",
+            cue: "교사 체크포인트: 팔꿈치를 살짝 굽혀 몸통에 고정하고, 손목이 안쪽이나 바깥쪽으로 꺾이지 않게 지도하세요."
+          },
+          {
+            tag: "strength", tagTxt: "전완·손가락 근력", timerSec: 30,
+            name: "플레이트 핀치 홀드 & 리스트 컬",
+            how: "원판 2장을 매끈한 면이 바깥으로 오게 맞대어 손가락 끝으로 집어 들고 20~30초간 버팁니다.",
+            science: "엄지와 네 손가락의 협응 악력 및 전완근지구력을 강화해 1·2차 측정 모두 안정적인 기록을 내게 합니다.",
+            cue: "교사 체크포인트: 원판이 미끄러지지 않도록 손가락 끝마디에 힘을 집중시키세요."
+          }
         ]
       }
     ],
@@ -634,8 +806,20 @@
       { id: "su_endure", label: "40초 이후 복근 피로 누적 및 상체 올라오는 속도 저하",
         desc: "초반 30초는 빠르지만 후반부에 복직근·장요근에 젖산이 쌓여 속도가 급격히 떨어지는 유형입니다.",
         drills: [
-          { tag: "elastic", tagTxt: "탄성 반동 리듬 (SSC)", name: "바닥 터치 즉각 반동 크런치 (20초 전력 × 3라운드)", detail: "등이 매트에 닿자마자 멈추지 않고 복근의 탄성 반동을 이용해 상체를 빠르게 튕겨 올리는 리듬 훈련" },
-          { tag: "strength", tagTxt: "코어 근지구력", name: "V-업 & 디클라인 윗몸일으키기", detail: "내려갈 때 2초간 버티고(원심성 수축) 올라올 때 폭발적으로 수축하여 60초 지구력 한계 돌파" }
+          {
+            tag: "elastic", tagTxt: "탄성 반동 리듬 (SSC)", timerSec: 20,
+            name: "바닥 터치 즉각 반동 크런치 (20초 전력 × 3라운드)",
+            how: "견갑골(날개뼈)이 매트에 닿자마자 멈추지 않고 복근의 탄성 반동을 이용해 상체를 빠르게 튕겨 올리는 동작을 20초간 최고 속도로 반복합니다.",
+            science: "하강 시 복직근의 신장 반동을 이용해 상체 기상 에너지를 절약하고 60초 전체 평균 속도를 끌어올립니다.",
+            cue: "교사 체크포인트: 목을 손으로 당기지 않고 팔꿈치가 무릎에 정확히 닿는 최소 궤적으로 왕복하게 지도하세요."
+          },
+          {
+            tag: "strength", tagTxt: "코어 근지구력", timerSec: 30,
+            name: "V-업 & 디클라인 윗몸일으키기",
+            how: "경사 벤치에서 상체를 일으킨 뒤 내려갈 때 2초간 복근으로 버티며 내려가고(원심성 수축) 즉시 올라옵니다.",
+            science: "복직근과 장요근의 젖산 내성(근지구력)을 키워 40초 이후 급격한 페이스 저하를 방지합니다.",
+            cue: "교사 체크포인트: 허리가 바닥에서 과도하게 들리지 않도록 배꼽을 등 쪽으로 당긴 상태를 유지하게 하세요."
+          }
         ]
       }
     ],
@@ -643,8 +827,20 @@
       { id: "sr_ham", label: "햄스트링(허벅지 뒤) 긴장 및 골반 전방경사 제한",
         desc: "허리만 둥글게 말고 골반이 앞으로 접히지 않아 기록이 정체된 유형입니다.",
         drills: [
-          { tag: "iso", tagTxt: "등척성 이완 (PNF)", name: "탄력 밴드 PNF 수축-이완 스트레칭 (6초 저항 후 심부 늘리기)", detail: "다리를 뻗은 상태에서 밴드를 발바닥으로 6초간 밀어 수축시킨 뒤 힘을 빼며 상체를 더 깊게 숙이기" },
-          { tag: "strength", tagTxt: "신장성 가동성", name: "제퍼슨 컬 (가벼운 무게로 척추·햄스트링 늘리며 내려가기)", detail: "무릎을 편 채 3초간 천천히 척추를 말아 내려가며(원심성 수축) 햄스트링 최대 가동범위 확장" }
+          {
+            tag: "iso", tagTxt: "등척성 이완 (PNF)", timerSec: 20,
+            name: "탄력 밴드 PNF 수축-이완 스트레칭 (6초 저항 후 20초 심부 늘리기)",
+            how: "다리를 뻗고 앉아 발바닥에 밴드를 건 뒤, 발끝으로 밴드를 6초간 밀어 허벅지 뒤에 힘을 주었다가 숨을 내쉬며 상체를 20초간 깊게 숙입니다.",
+            science: "고유수용성 신경근 촉진법(PNF)은 근방추의 신장 반사를 억제하고 골지건기관을 자극해 즉각적인 관절 가동범위(ROM) 확장을 유도합니다.",
+            cue: "교사 체크포인트: 무릎 뒤 오금이 바닥에서 뜨지 않도록 손으로 가볍게 눌러주며 호흡을 내쉬게 지도하세요."
+          },
+          {
+            tag: "strength", tagTxt: "신장성 가동성", timerSec: 30,
+            name: "제퍼슨 컬 (가벼운 무게로 척추·햄스트링 늘리며 내려가기)",
+            how: "가벼운 덤벨을 들고 무릎을 편 채 턱부터 가슴·허리 순서로 3초간 천천히 말아 내려가며 햄스트링을 늘립니다.",
+            science: "근육이 늘어난 상태에서 힘을 쓰는 신장성 가동성 훈련으로 유연성 기록이 쉽게 줄어들지 않게 고정합니다.",
+            cue: "교사 체크포인트: 반동을 주지 않고 천천히 내려가 2초간 정지한 뒤 올라오도록 지도하세요."
+          }
         ]
       }
     ]
@@ -675,19 +871,41 @@
     return { idx: 5, name: "5단계 · 실전 피킹·테이퍼링기", sub: "Tapering & CNS Recovery (D-14~D-Day)", intensity: "강도는 유지하되 전체 훈련량 50% 축소", vol: "2~3회 × 2세트", rest: "충분한 휴식 · 컨디션 최상화", focus: "순간 폭발력(CNS 피로) 완전 회복 및 시험 당일 최상의 탄력 유지" };
   }
 
-  function calcDeduction(evKey, evObj) {
+  /* 급간 없이 목표 만점 대비 달성률(%)과 잔여 차이 계산 */
+  function calcEventProgress(evKey, evObj) {
     const meta = EVENTS_META[evKey];
     const cur = parseFloat(evObj.current);
     const maxV = parseFloat(evObj.targetMax);
-    const step = parseFloat(evObj.step) || 1;
-    if (isNaN(cur) || isNaN(maxV)) return { ded: 0, gap: 0, pct: 100, label: "만점 달성" };
+    if (isNaN(cur) || isNaN(maxV) || maxV === 0) return { isMax: true, gap: 0, pct: 100, shortBadge: "만점", label: "🌟 목표 만점 달성" };
 
-    let diff = meta.dir === 'max' ? (maxV - cur) : (cur - maxV);
-    if (diff <= 0) return { ded: 0, gap: 0, pct: 100, label: "🌟 만점 달성 (0감)" };
-    const ded = Math.ceil(Math.round((diff / step) * 1000) / 1000);
+    const diff = meta.dir === 'max' ? (maxV - cur) : (cur - maxV);
+    if (diff <= 0) return { isMax: true, gap: 0, pct: 100, shortBadge: "만점", label: "🌟 목표 만점 달성" };
+
     const gap = Math.round(diff * 100) / 100;
-    const pct = Math.max(15, Math.min(98, Math.round(100 - ded * 7)));
-    return { ded, gap, pct, label: `-${ded}감 (만점까지 ${meta.dir === 'max' ? '+' : '-'}${gap}${meta.unit})` };
+    const rawRatio = meta.dir === 'max' ? (cur / maxV) : (maxV / Math.max(cur, 0.1));
+    const pct = Math.max(20, Math.min(99, Math.round(rawRatio * 100)));
+    const gapTxt = `${meta.dir === 'max' ? '+' : '-'}${gap}${meta.unit}`;
+    return { isMax: false, gap, pct, shortBadge: `${pct}%`, label: `만점까지 ${gapTxt} (${pct}%)` };
+  }
+
+  function parseGradeClassNum(stu) {
+    const gc = stu.grade_class || '';
+    const sn = stu.student_number || '';
+    let g = '', c = '', n = '';
+    const mGc = gc.match(/(\d+)\s*학년\s*(\d+)\s*반/);
+    if (mGc) { g = mGc[1]; c = mGc[2]; }
+    if (/^\d{5}$/.test(sn)) {
+      if (!g) g = sn[0];
+      if (!c) c = String(parseInt(sn.slice(1, 3), 10));
+      n = String(parseInt(sn.slice(3, 5), 10));
+    } else if (/^\d{4}$/.test(sn)) {
+      if (!g) g = sn[0];
+      if (!c) c = sn[1];
+      n = String(parseInt(sn.slice(2, 4), 10));
+    } else {
+      n = sn;
+    }
+    return { g: g || '3', c: c || '', n: n || '' };
   }
 
   /* ==================== 4. LOCAL FALLBACK & CLOUD SYNC ==================== */
@@ -704,19 +922,19 @@
       const t = getTodayStr();
       localStorage.setItem(L_STU, JSON.stringify([{
         id: "st_demo1", login_id: "jump_ace01", student_number: "30214", real_name: "김도약(예시)",
-        grade_class: "3학년 체대입시반", gender: "M", exam_date: futureDate, weekly_days: 4, weight: 71, pin_hash: h0,
+        grade_class: "3학년 2반", gender: "M", exam_date: futureDate, weekly_days: 4, weight: 71, pin_hash: h0,
         approved: true,
         consent_data: { agreed: true, agreedAt: t },
         events_data: {
-          longjump: { enabled: true, spec: "일반 규격", targetMax: 285, step: 3, current: 274 },
-          sargent:  { enabled: true, spec: "일반 규격", targetMax: 72, step: 2, current: 68 },
-          medball:  { enabled: true, spec: "남 3kg / 여 2kg", targetMax: 11.5, step: 0.3, current: 10.6 },
-          shuttle:  { enabled: true, spec: "10m 왕복", targetMax: 9.2, step: 0.2, current: 9.5 },
-          zigzag:   { enabled: false, spec: "표준 코스", targetMax: 15.2, step: 0.3, current: 15.6 },
-          backstr:  { enabled: true, spec: "일반 규격", targetMax: 185, step: 5, current: 175 },
-          grip:     { enabled: false, spec: "일반 규격", targetMax: 56, step: 2, current: 52 },
-          situp:    { enabled: true, spec: "60초 일반", targetMax: 68, step: 2, current: 66 },
-          sitreach: { enabled: false, spec: "일반 규격", targetMax: 24, step: 1.5, current: 22 }
+          longjump: { enabled: true, spec: "일반 규격", targetMax: 285, current: 274 },
+          sargent:  { enabled: true, spec: "일반 규격", targetMax: 72, current: 68 },
+          medball:  { enabled: true, spec: "남 3kg / 여 2kg", targetMax: 11.5, current: 10.6 },
+          shuttle:  { enabled: true, spec: "10m 왕복", targetMax: 9.2, current: 9.5 },
+          zigzag:   { enabled: false, spec: "표준 코스", targetMax: 15.2, current: 15.6 },
+          backstr:  { enabled: true, spec: "일반 규격", targetMax: 185, current: 175 },
+          grip:     { enabled: false, spec: "일반 규격", targetMax: 56, current: 52 },
+          situp:    { enabled: true, spec: "60초 일반", targetMax: 68, current: 66 },
+          sitreach: { enabled: false, spec: "일반 규격", targetMax: 24, current: 22 }
         },
         records: [
           { date: t, event: "longjump", value: 274 },
@@ -724,7 +942,7 @@
           { date: t, event: "shuttle", value: 9.5 }
         ],
         logs: [
-          { date: t, event: "longjump", drill: "[오버커밍 아이소메트릭] 도약 각도(120°) 4초 전력 밀기 + 발목 튐(Pogo)", plan: "4초 최대 수축 × 4세트 (휴식 2분30초)", feel: "도약 시 지면 반발력이 훨씬 가벼워짐", memo: "착지 시 무릎 당기기 타이밍 보완 필요" }
+          { date: t, event: "longjump", drill: "[오버커밍 아이소메트릭] 도약 각도(120°) 100% 전력 밀기", plan: "1~3세트 25초(70%) → 4~5세트 4초(100%), 휴식 2분", feel: "도약 시 지면 반발력이 훨씬 가벼워짐", memo: "착지 시 무릎 당기기 타이밍 보완 필요" }
         ]
       }]));
     }
@@ -748,7 +966,6 @@
       studentList = isAdmin ? raw : raw.map(s => ({ id: s.id, login_id: s.login_id, grade_class: s.grade_class, gender: s.gender, exam_date: s.exam_date, approved: s.approved !== false }));
     }
 
-    // 관리자 툴바에 승인 대기 인원 카운트 표시
     const pendingCnt = studentList.filter(s => s.approved === false).length;
     const pPill = document.getElementById('admin-pending-display');
     if (isAdmin && pendingCnt > 0) {
@@ -773,7 +990,7 @@
     if (isAdmin) { isAdmin = false; adminPinHash = ''; updateAdminUI(); return; }
     pendingAuthMode = 'admin';
     document.getElementById('auth-modal-title').textContent = '👨‍🏫 교사·코치 관리자 인증';
-    document.getElementById('auth-modal-desc').textContent = '관리자 비밀번호를 입력하면 학생 가입 승인, 전체 기록 열람, 배점표 수정 및 CSV 추출이 활성화됩니다.';
+    document.getElementById('auth-modal-desc').textContent = '관리자 비밀번호를 입력하면 학생 가입 승인, 전체 기록 열람, 만점기준 수정 및 CSV 추출이 활성화됩니다.';
     document.getElementById('auth-input-label').textContent = '관리자 비밀번호';
     document.getElementById('auth-pin-input').value = '';
     document.getElementById('auth-error-msg').style.display = 'none';
@@ -895,11 +1112,9 @@
       const m = defaultStandards[k] || EVENTS_META[k];
       return `<div style="background:var(--input-bg); border:1px solid var(--card-border); border-radius:8px; padding:10px 12px;">
         <div style="font-size:13px; font-weight:800; color:#93c5fd; margin-bottom:6px;">${m.name} (${m.unit})</div>
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
-          <div><label>남 만점기준</label><input type="number" step="0.01" id="std-m-max-${k}" value="${m.M.max}"></div>
-          <div><label>남 1감 급간</label><input type="number" step="0.01" id="std-m-step-${k}" value="${m.M.step}"></div>
-          <div><label>여 만점기준</label><input type="number" step="0.01" id="std-f-max-${k}" value="${m.F.max}"></div>
-          <div><label>여 1감 급간</label><input type="number" step="0.01" id="std-f-step-${k}" value="${m.F.step}"></div>
+        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
+          <div><label>남학생 기본 만점기준 (${m.unit})</label><input type="number" step="0.01" id="std-m-max-${k}" value="${m.M.max}"></div>
+          <div><label>여학생 기본 만점기준 (${m.unit})</label><input type="number" step="0.01" id="std-f-max-${k}" value="${m.F.max}"></div>
         </div>
       </div>`;
     }).join('');
@@ -909,15 +1124,13 @@
   async function saveDefaultStandards() {
     Object.keys(EVENTS_META).forEach(k => {
       defaultStandards[k].M.max = parseFloat(document.getElementById(`std-m-max-${k}`).value);
-      defaultStandards[k].M.step = parseFloat(document.getElementById(`std-m-step-${k}`).value);
       defaultStandards[k].F.max = parseFloat(document.getElementById(`std-f-max-${k}`).value);
-      defaultStandards[k].F.step = parseFloat(document.getElementById(`std-f-step-${k}`).value);
     });
     const str = JSON.stringify(defaultStandards);
     if (isCloud) await sb.rpc('steady_update_setting', { p_admin_hash: adminPinHash, p_key: 'default_standards', p_val: str });
     else localStorage.setItem(L_STD, str);
     closeModal('standards-modal');
-    alert('✅ 기본 표준 배점표가 업데이트되었습니다.');
+    alert('✅ 기본 표준 만점 기준이 업데이트되었습니다.');
   }
 
   /* ==================== 7. DASHBOARD GRID & STUDENT FORM ==================== */
@@ -926,9 +1139,12 @@
     const grid = document.getElementById('student-grid');
     const filtered = studentList.filter(s =>
       (s.login_id && s.login_id.toLowerCase().includes(q)) ||
-      (isAdmin && ((s.real_name && s.real_name.toLowerCase().includes(q)) || (s.student_number && s.student_number.includes(q))))
+      (isAdmin && (
+        (s.real_name && s.real_name.toLowerCase().includes(q)) ||
+        (s.student_number && s.student_number.includes(q)) ||
+        (s.grade_class && s.grade_class.toLowerCase().includes(q))
+      ))
     );
-    // 승인 대기 카드를 맨 앞쪽에 정렬
     filtered.sort((a, b) => ((a.approved === false ? 0 : 1) - (b.approved === false ? 0 : 1)));
 
     const approvedCnt = filtered.filter(s => s.approved !== false).length;
@@ -953,7 +1169,7 @@
               ${isApp ? `<span class="dday-badge">${ddayTxt}</span>` : `<span class="pending-badge">⏳ 교사 승인 대기</span>`}
             </div>
             ${isApp
-              ? `<div class="privacy-box">🔒 개인정보 보호 중 (학번·실명·실기 기록 비공개)<br>본인 4자리 비밀번호 입력 후 1년 주기화 처방과 성적표를 확인하세요.</div>`
+              ? `<div class="privacy-box">🔒 개인정보 보호 중 (학년·반·번호·실명·기록 비공개)<br>본인 4자리 비밀번호 입력 후 1년 주기화 처방과 성적표를 확인하세요.</div>`
               : `<div class="privacy-box pending-box">⏳ 가입 신청이 접수되었습니다.<br>선생님이 관리자 모드에서 승인하면 비밀번호 입력 후 입장할 수 있습니다.</div>`}
           </div>
           <div class="stu-card-footer">
@@ -963,10 +1179,13 @@
         </div>`;
       }
 
+      const parsed = parseGradeClassNum(s);
+      const classNoText = `${s.grade_class || `${parsed.g}학년 ${parsed.c}반`} ${parsed.n ? `${parsed.n}번` : ''}`.trim();
+
       const evKeys = Object.keys(s.events_data || {}).filter(k => s.events_data[k].enabled);
       const chips = evKeys.map(k => {
-        const res = calcDeduction(k, s.events_data[k]);
-        return `<span class="event-chip ${res.ded >= 3 ? 'weakest' : (res.ded === 0 ? 'perfect' : '')}">${EVENTS_META[k].name} <strong>${res.ded === 0 ? '만점' : `-${res.ded}감`}</strong></span>`;
+        const res = calcEventProgress(k, s.events_data[k]);
+        return `<span class="event-chip ${res.pct < 85 ? 'weakest' : (res.isMax ? 'perfect' : '')}">${EVENTS_META[k].name} <strong>${res.shortBadge}</strong></span>`;
       }).join('');
       const days = new Set((s.logs || []).map(l => l.date)).size;
 
@@ -975,7 +1194,7 @@
           <div class="stu-card-top">
             <div>
               <div class="stu-id-title">🆔 ${s.login_id}</div>
-              <div class="stu-admin-sub">${s.student_number} ${s.real_name} (${s.gender === 'M' ? '남' : '여'} · ${s.grade_class || ''})</div>
+              <div class="stu-admin-sub">${classNoText} · ${s.real_name} (${s.gender === 'M' ? '남' : '여'})</div>
             </div>
             ${isApp ? `<span class="dday-badge">${ddayTxt}</span>` : `<span class="pending-badge">⏳ 승인 대기</span>`}
           </div>
@@ -1012,15 +1231,17 @@
     document.getElementById('stu-consent-group').style.display = isEdit ? 'none' : 'block';
 
     if (isEdit) {
-      document.getElementById('stu-num').value = stu.student_number;
+      const parsed = parseGradeClassNum(stu);
+      document.getElementById('stu-grade-num').value = parsed.g;
+      document.getElementById('stu-class-num').value = parsed.c;
+      document.getElementById('stu-student-no').value = parsed.n;
       document.getElementById('stu-name').value = stu.real_name;
       document.getElementById('stu-gender').value = stu.gender;
-      document.getElementById('stu-class').value = stu.grade_class || '';
       document.getElementById('stu-exam-date').value = stu.exam_date;
       document.getElementById('stu-weekly-days').value = stu.weekly_days || 4;
       document.getElementById('stu-weight').value = stu.weight || 68;
     } else {
-      ['loginid','num','name','class','join-code','pin'].forEach(k => document.getElementById(`stu-${k}`).value = '');
+      ['loginid','grade-num','class-num','student-no','name','join-code','pin'].forEach(k => document.getElementById(`stu-${k}`).value = '');
       document.getElementById('stu-gender').value = 'M';
       document.getElementById('stu-exam-date').value = new Date(Date.now() + 180 * 86400000).toISOString().split('T')[0];
       document.getElementById('stu-weekly-days').value = '4';
@@ -1041,7 +1262,6 @@
       const enabled = existing ? existing.enabled : (idx < 5);
       const specVal = existing ? existing.spec : m.specs[0];
       const targetMax = existing ? existing.targetMax : std.max;
-      const stepVal = existing ? existing.step : std.step;
       const curVal = existing ? existing.current : '';
 
       const specSelect = m.specs.length > 1
@@ -1053,10 +1273,9 @@
           <label class="ev-check-lbl"><input type="checkbox" id="ev-chk-${k}" ${enabled ? 'checked' : ''} onchange="toggleEvRow('${k}')"> ${m.name} (${m.unit})</label>
           ${specSelect}
         </div>
-        <div class="ev-inputs-3">
+        <div class="ev-inputs-2">
           <div><label>목표 만점기준 (${m.unit})</label><input type="number" step="0.01" id="ev-max-${k}" value="${targetMax}"></div>
-          <div><label>1감 급간 (${m.unit})</label><input type="number" step="0.01" id="ev-step-${k}" value="${stepVal}"></div>
-          <div><label>현재 기록 (${m.unit}) *</label><input type="number" step="0.01" id="ev-cur-${k}" value="${curVal}" placeholder="기록 입력"></div>
+          <div><label>현재 기록 (${m.unit}) *</label><input type="number" step="0.01" id="ev-cur-${k}" value="${curVal}" placeholder="현재 기록 입력"></div>
         </div>
       </div>`;
     }).join('');
@@ -1073,10 +1292,15 @@
   async function saveStudentForm(e) {
     e.preventDefault();
     const editId = document.getElementById('stu-edit-id').value;
-    const student_number = document.getElementById('stu-num').value.trim();
+    const gradeVal = document.getElementById('stu-grade-num').value.trim();
+    const classNum = document.getElementById('stu-class-num').value.trim();
+    const studentNo = document.getElementById('stu-student-no').value.trim();
+
+    const grade_class = `${gradeVal}학년 ${classNum}반`;
+    const student_number = `${gradeVal}${classNum.padStart(2, '0')}${studentNo.padStart(2, '0')}`;
+
     const real_name = document.getElementById('stu-name').value.trim();
     const gender = document.getElementById('stu-gender').value;
-    const grade_class = document.getElementById('stu-class').value.trim();
     const exam_date = document.getElementById('stu-exam-date').value;
     const weekly_days = parseInt(document.getElementById('stu-weekly-days').value) || 4;
     const weight = parseFloat(document.getElementById('stu-weight').value) || 68;
@@ -1087,13 +1311,12 @@
       const enabled = document.getElementById(`ev-chk-${k}`).checked;
       const spec = document.getElementById(`ev-spec-${k}`).value;
       const targetMax = parseFloat(document.getElementById(`ev-max-${k}`).value);
-      const step = parseFloat(document.getElementById(`ev-step-${k}`).value);
       const curRaw = document.getElementById(`ev-cur-${k}`).value;
       if (enabled) {
         if (curRaw === '' || isNaN(parseFloat(curRaw))) { alert(`⚠️ [${EVENTS_META[k].name}]의 현재 기록을 입력해 주세요.`); return; }
         enabledCount++;
       }
-      events_data[k] = { enabled, spec, targetMax, step, current: curRaw === '' ? targetMax : parseFloat(curRaw) };
+      events_data[k] = { enabled, spec, targetMax, current: curRaw === '' ? targetMax : parseFloat(curRaw) };
     }
     if (enabledCount === 0) { alert('최소 1개 이상의 응시 실기 종목을 체크해 주세요.'); return; }
 
@@ -1171,8 +1394,11 @@
     const isApp = stu.approved !== false;
     const dday = calcDday(stu.exam_date);
     const ddayTxt = dday > 0 ? `D-${dday}` : (dday === 0 ? 'D-Day' : `시험 종료(+${Math.abs(dday)}일)`);
-    document.getElementById('det-title').textContent = `🆔 ${stu.login_id} · ${stu.student_number} ${stu.real_name}` + (isApp ? '' : ' [⏳ 승인 대기 중]');
-    document.getElementById('det-subtitle').textContent = `${stu.gender === 'M' ? '남학생' : '여학생'} · ${stu.grade_class || '입시반'} · 목표 시험일: ${stu.exam_date} (${ddayTxt}) · 주 ${stu.weekly_days}회 훈련 · 체중 ${stu.weight}kg`;
+    const parsed = parseGradeClassNum(stu);
+    const classNoText = `${stu.grade_class || `${parsed.g}학년 ${parsed.c}반`} ${parsed.n ? `${parsed.n}번` : ''}`.trim();
+
+    document.getElementById('det-title').textContent = `🆔 ${stu.login_id} · ${classNoText} ${stu.real_name}` + (isApp ? '' : ' [⏳ 승인 대기 중]');
+    document.getElementById('det-subtitle').textContent = `${stu.gender === 'M' ? '남학생' : '여학생'} · 목표 시험일: ${stu.exam_date} (${ddayTxt}) · 주 ${stu.weekly_days}회 훈련 · 체중 ${stu.weight}kg`;
 
     document.getElementById('det-actions').innerHTML = `
       ${(isAdmin && !isApp) ? `<button class="btn btn-green" onclick="approveFromDetail()">✅ 지금 가입 승인하기</button>` : ''}
@@ -1206,10 +1432,10 @@
     `;
 
     const enabledKeys = Object.keys(stu.events_data).filter(k => stu.events_data[k].enabled);
-    let weakestKey = enabledKeys[0], maxDed = -1;
+    let weakestKey = enabledKeys[0], lowestPct = 999;
     enabledKeys.forEach(k => {
-      const r = calcDeduction(k, stu.events_data[k]);
-      if (r.ded > maxDed) { maxDed = r.ded; weakestKey = k; }
+      const r = calcEventProgress(k, stu.events_data[k]);
+      if (r.pct < lowestPct) { lowestPct = r.pct; weakestKey = k; }
     });
     activeEventKey = weakestKey;
 
@@ -1231,10 +1457,10 @@
     document.getElementById('scorecard-grid').innerHTML = enabledKeys.map(k => {
       const m = EVENTS_META[k];
       const ev = stu.events_data[k];
-      const res = calcDeduction(k, ev);
-      const col = res.ded === 0 ? '#10b981' : (res.ded >= 3 ? '#f43f5e' : '#3b82f6');
-      return `<div class="sc-item ${k === activeEventKey ? 'active-sc' : ''} ${res.ded >= 3 ? 'weak-sc' : (res.ded === 0 ? 'perfect-sc' : '')}" onclick="selectActiveEvent('${k}')">
-        <div class="sc-top"><span>${m.name}</span><span style="color:${col};">${res.ded === 0 ? '만점' : `-${res.ded}감`}</span></div>
+      const res = calcEventProgress(k, ev);
+      const col = res.isMax ? '#10b981' : (res.pct < 85 ? '#f43f5e' : '#3b82f6');
+      return `<div class="sc-item ${k === activeEventKey ? 'active-sc' : ''} ${res.pct < 85 ? 'weak-sc' : (res.isMax ? 'perfect-sc' : '')}" onclick="selectActiveEvent('${k}')">
+        <div class="sc-top"><span>${m.name}</span><span style="color:${col};">${res.shortBadge}</span></div>
         <div class="sc-vals">현재 <strong>${ev.current}${m.unit}</strong> / 만점 ${ev.targetMax}${m.unit}<br><span style="font-size:11px; color:var(--text-muted);">${res.label} (${ev.spec})</span></div>
         <div class="sc-bar-bg"><div class="sc-bar-fill" style="width:${res.pct}%; background:${col};"></div></div>
       </div>`;
@@ -1244,8 +1470,8 @@
   function populateEventSelectors() {
     const enabledKeys = Object.keys(currentStu.events_data).filter(k => currentStu.events_data[k].enabled);
     const opts = enabledKeys.map(k => {
-      const res = calcDeduction(k, currentStu.events_data[k]);
-      return `<option value="${k}">${EVENTS_META[k].name} (${res.ded === 0 ? '만점' : `-${res.ded}감`})</option>`;
+      const res = calcEventProgress(k, currentStu.events_data[k]);
+      return `<option value="${k}">${EVENTS_META[k].name} (${res.shortBadge})</option>`;
     }).join('');
     document.getElementById('rx-event-sel').innerHTML = opts;
     document.getElementById('log-event').innerHTML = opts;
@@ -1270,7 +1496,7 @@
     if (tab === 'growth') renderGrowthPanel();
   }
 
-  /* ==================== 9. 약점 진단 + 오버커밍 아이소메트릭·탄성 처방 ==================== */
+  /* ==================== 9. 약점 진단 + 추천 해설 + 세트·시간 자가 세팅 ==================== */
   function onRxEventChange() {
     activeEventKey = document.getElementById('rx-event-sel').value;
     renderScorecard();
@@ -1279,12 +1505,49 @@
     renderPrescription();
   }
 
+  function getDrillPresets(tag, baseSets, ph) {
+    if (tag === 'iso') {
+      return [
+        { label: `⭐ [추천] 최대 근력형: 4~5초 100% 전력 × ${baseSets}세트 (휴식 2분 30초)`, val: `4~5초 100% 전력 × ${baseSets}세트 (휴식 2분 30초)` },
+        { label: `🔥 [복합 피라미드형] 1~3세트 25초(70%) → 4~5세트 4초(100%), 휴식 2분`, val: `1~3세트 25초(70% 강도) → 4~5세트 4초(100% 전력), 휴식 2분` },
+        { label: `🛡️ [건 강화·지구력형] 20~30초 중강도 버티기 × ${baseSets}세트 (휴식 90초)`, val: `20~30초 중강도 버티기 × ${baseSets}세트 (휴식 90초)` },
+        { label: `✏️ 직접 세트 · 시간 입력하기`, val: `__CUSTOM__` }
+      ];
+    }
+    if (tag === 'elastic') {
+      return [
+        { label: `⭐ [추천] 탄성 반발형: 5~6회 고속 튕기기 × ${baseSets}세트 (휴식 2분)`, val: `5~6회 고속 반발 × ${baseSets}세트 (휴식 2분)` },
+        { label: `🔰 [초보자·자세 습득형] 4회(리듬·착지 안정) × ${baseSets}세트 (휴식 90초)`, val: `4회(리듬·착지 안정) × ${baseSets}세트 (휴식 90초)` },
+        { label: `🚀 [실전 피킹형] 3~4회 최고 강도 × ${Math.max(2, baseSets - 1)}세트 (휴식 2분 30초)`, val: `3~4회 최고 강도 × ${Math.max(2, baseSets - 1)}세트 (휴식 2분 30초)` },
+        { label: `✏️ 직접 세트 · 횟수 입력하기`, val: `__CUSTOM__` }
+      ];
+    }
+    const baseRep = ph.vol.split('×')[0].trim();
+    return [
+      { label: `⭐ [추천] 주기화 표준: ${baseRep} × ${baseSets}세트 (${ph.rest})`, val: `${baseRep} × ${baseSets}세트 (${ph.rest})` },
+      { label: `🛡️ [건·자세 제어형] 8~10회(3초 천천히 내리기) × ${baseSets}세트 (휴식 90초)`, val: `8~10회(3초 천천히 내리기) × ${baseSets}세트 (휴식 90초)` },
+      { label: `⚡ [근지구력·적응형] 12~15회 × ${baseSets}세트 (휴식 60초)`, val: `12~15회 × ${baseSets}세트 (휴식 60초)` },
+      { label: `✏️ 직접 세트 · 횟수/시간 입력하기`, val: `__CUSTOM__` }
+    ];
+  }
+
+  function onDrillPresetChange(idx) {
+    const sel = document.getElementById(`drill-preset-${idx}`);
+    const inp = document.getElementById(`drill-custom-val-${idx}`);
+    if (sel.value === '__CUSTOM__') {
+      inp.value = '';
+      inp.focus();
+    } else {
+      inp.value = sel.value;
+    }
+  }
+
   function renderPrescription() {
     const stu = currentStu;
     const k = activeEventKey;
     const m = EVENTS_META[k];
     const ev = stu.events_data[k];
-    const res = calcDeduction(k, ev);
+    const res = calcEventProgress(k, ev);
     const dday = calcDday(stu.exam_date);
     const ph = getMacroPhase(dday);
     const cond = document.getElementById('rx-condition-sel').value;
@@ -1297,7 +1560,7 @@
 
     let focusNote = "";
     if (focus === 'iso') {
-      focusNote = "⚡ <strong>[오버커밍 아이소메트릭 집중 모드]</strong> 움직이지 않는 바/스트랩을 목표 관절 각도에서 <strong>4~5초간 100% 전력으로 밀고 당긴 뒤 2분 30초 완전 휴식</strong>을 취해 신경계 동원율을 극대화합니다.";
+      focusNote = "⚡ <strong>[오버커밍 아이소메트릭 집중 모드]</strong> 움직이지 않는 바/스트랩을 목표 관절 각도에서 <strong>4~5초간 100% 전력으로 밀고 당긴 뒤 2분 30초 완전 휴식</strong>을 취하거나, 힘줄 보호가 필요할 때는 <strong>1~3세트 25초 버티기 → 4~5세트 4초 최대 전력</strong>으로 조절하세요.";
     } else if (focus === 'elastic') {
       focusNote = "🦘 <strong>[탄성·플라이오메트릭 집중 모드]</strong> 지면 접지 시간을 최소화하고 근육·힘줄을 용수철처럼 빠르게 튕기는 <strong>신장-단축 주기(SSC)</strong> 드릴을 최우선 수행합니다.";
     } else if (focus === 'pap') {
@@ -1315,41 +1578,65 @@
     const drillsToRender = [...wObj.drills];
     if (focus === 'iso' && !drillsToRender.some(d => d.tag === 'iso')) {
       drillsToRender.unshift({
-        tag: "iso", tagTxt: "오버커밍 아이소메트릭",
-        name: `[${m.name} 핵심 각도] 움직이지 않는 바·스트랩 4초 100% 전력 밀기/당기기`,
-        detail: "실기 동작에서 힘이 가장 많이 걸리는 핵심 각도에서 4초간 최대 전력 수축 (Overcoming Isometric · 순간 폭발력 저하 방지를 위해 2분 30초 완전 휴식)"
+        tag: "iso", tagTxt: "오버커밍 아이소메트릭", timerSec: 4,
+        name: `[${m.name} 핵심 각도] 움직이지 않는 바·스트랩 100% 전력 밀기/당기기`,
+        how: "실기 동작에서 힘이 가장 많이 걸리는 핵심 관절 각도에서 움직이지 않는 바나 스트랩을 100% 전력으로 밀거나 당깁니다.",
+        science: "최대 근력 목적이면 4~5초간 최대 출력 후 2분 30초 완전 휴식, 건 강화와 출력을 함께 잡으려면 1~3세트 25초(70% 강도) 후 4~5세트 4초(100% 전력)로 수행합니다.",
+        cue: "교사 체크포인트: 관절이 흔들리지 않고 목표 각도가 정확히 고정된 상태에서 힘을 쓰는지 확인하세요."
       });
     } else if (focus === 'elastic' && !drillsToRender.some(d => d.tag === 'elastic')) {
       drillsToRender.unshift({
-        tag: "elastic", tagTxt: "탄성 훈련 (SSC)",
+        tag: "elastic", tagTxt: "탄성 훈련 (SSC)", timerSec: 20,
         name: `[${m.name} 탄성 반발] 리바운드 연속 점프 & 반동 전환 드릴`,
-        detail: "용수철처럼 반동을 이용해 짧고 빠르게 튕겨 오르기 (SSC · 신장-단축 주기 · 접지 시간 최소화)"
+        how: "용수철처럼 반동을 이용해 지면 접지 시간을 최소화하며 짧고 빠르게 튕겨 오릅니다.",
+        science: "신장-단축 주기(SSC)를 극대화하려면 피로가 쌓이기 전(5~6회 이내)에 세트를 마무리하는 것이 핵심입니다.",
+        cue: "교사 체크포인트: 동작이 느려지거나 무릎이 깊게 주저앉기 시작하면 즉시 세트를 종료시키세요."
       });
     } else if (focus === 'pap') {
       drillsToRender.unshift({
-        tag: "iso", tagTxt: "복합 대비 (PAP 세트)",
+        tag: "iso", tagTxt: "복합 대비 (PAP 세트)", timerSec: 4,
         name: `오버커밍 아이소메트릭(4초 전력 수축) → 45초 휴식 → ${m.name} 실전 폭발 동작 즉시 수행`,
-        detail: "신경계 활성화 후 증강(PAP) 원리를 이용해 평소보다 더 큰 반발력과 스피드를 실전 동작에 직접 연결"
+        how: "움직이지 않는 바를 4초간 100% 전력으로 밀고 당긴 뒤 45초간 가볍게 걸으며 휴식하고, 곧바로 실제 종목 동작을 폭발적으로 수행합니다.",
+        science: "활성화 후 증강(PAP) 원리를 이용해 고강도 등척성 수축 직후 높아진 신경계 흥분도를 실전 스피드·점프에 직접 연결합니다.",
+        cue: "교사 체크포인트: 휴식이 30초 미만이면 피로가 남고 3분이 넘으면 증강 효과가 사라지므로 45초 타이머를 준수하세요."
       });
     }
 
-    document.getElementById('rx-drills-list').innerHTML = drillsToRender.map(d => {
+    document.getElementById('rx-drills-list').innerHTML = drillsToRender.map((d, idx) => {
       const tagCls = d.tag === 'iso' ? 'tag-iso' : (d.tag === 'elastic' ? 'tag-elastic' : 'tag-strength');
-      const dosage = d.tag === 'iso'
-        ? `4초 전력 × ${baseSets}세트<br><span style="font-size:11px; color:#94a3b8;">휴식 2분30초</span>`
-        : (d.tag === 'elastic'
-          ? `5~6회 × ${baseSets}세트<br><span style="font-size:11px; color:#94a3b8;">휴식 2분</span>`
-          : `${ph.vol.split('×')[0].trim()} × ${baseSets}세트<br><span style="font-size:11px; color:#94a3b8;">${ph.rest}</span>`);
+      const presets = getDrillPresets(d.tag, baseSets, ph);
+      const defaultPlan = presets[0].val;
 
       return `<div class="drill-card">
-        <div>
-          <span class="drill-tag ${tagCls}">${d.tagTxt}</span>
-          <span class="drill-title">${d.name}</span>
-          <div class="drill-desc">${d.detail}</div>
+        <div class="drill-top-row">
+          <div>
+            <span class="drill-tag ${tagCls}">${d.tagTxt}</span>
+            <span class="drill-title">${d.name}</span>
+          </div>
+          <button type="button" class="btn btn-cyan" style="padding:5px 10px; font-size:11.5px;" onclick="openModal('timer-modal'); startCountdown(${d.timerSec || 4}, '⏱️ [${d.tagTxt}] ${d.timerSec || 4}초 타이머 작동 중')">⏱️ ${d.timerSec || 4}초 타이머</button>
         </div>
-        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-          <div class="drill-dosage">${dosage}</div>
-          <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:11.5px;" onclick="sendDrillToLog('${d.tagTxt}', '${d.name.replace(/'/g,"")}', '${baseSets}세트')">✅ 오늘 일지에 기록 →</button>
+
+        <div class="rec-commentary-box">
+          <div class="rec-commentary-badge">⭐ 추천 해설 (수행 방법 · 학문적 근거 · 지도 체크포인트)</div>
+          <div class="rec-commentary-item"><strong>• 수행 방법:</strong> ${d.how || d.detail || ''}</div>
+          <div class="rec-commentary-item"><strong>• 학문적 근거:</strong> ${d.science || ''}</div>
+          <div class="rec-commentary-item"><strong>• 현장 지도 포인트:</strong> ${d.cue || ''}</div>
+        </div>
+
+        <div class="drill-custom-bar">
+          <div>
+            <label>추천 강도 · 세트 · 시간 선택</label>
+            <select id="drill-preset-${idx}" onchange="onDrillPresetChange(${idx})">
+              ${presets.map(p => `<option value="${p.val}">${p.label}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label>세트별 횟수 · 시간 직접 수정 (예: 1~3세트 25초, 4~5세트 4초)</label>
+            <input type="text" id="drill-custom-val-${idx}" value="${defaultPlan}">
+          </div>
+          <div class="drill-action-btns">
+            <button type="button" class="btn btn-primary" style="padding:8px 12px; font-size:12px;" onclick="sendCustomDrillToLog(${idx}, '${d.tagTxt}', '${d.name.replace(/'/g,"")}')">✅ 오늘 일지에 기록 →</button>
+          </div>
         </div>
       </div>`;
     }).join('');
@@ -1380,13 +1667,19 @@
     document.getElementById('micro-schedule-grid').innerHTML = (schedules[wDays] || schedules[4]).map(s => `<div class="micro-day"><strong>${s.day}</strong>${s.txt}</div>`).join('');
   }
 
-  function sendDrillToLog(tagTxt, drillName, setsTxt) {
+  function sendCustomDrillToLog(idx, tagTxt, drillName) {
+    const customPlan = document.getElementById(`drill-custom-val-${idx}`).value.trim() || '추천 세트 수행';
     switchSubTab('log');
     document.getElementById('log-date').value = getTodayStr();
     document.getElementById('log-event').value = activeEventKey;
     document.getElementById('log-drill').value = `[${tagTxt}] ${drillName}`;
-    document.getElementById('log-plan').value = `${setsTxt} 수행`;
+    document.getElementById('log-plan').value = customPlan;
     document.getElementById('log-feel').focus();
+  }
+
+  function applyLogPreset() {
+    const val = document.getElementById('log-plan-preset').value;
+    if (val) document.getElementById('log-plan').value = val;
   }
 
   /* ==================== 10. WORKOUT LOG & GROWTH CHART ==================== */
@@ -1414,6 +1707,7 @@
     });
     await persistStudentUpdate({ logs: currentStu.logs });
     ['drill','plan','feel','memo'].forEach(k => document.getElementById(`log-${k}`).value = '');
+    document.getElementById('log-plan-preset').value = '';
     renderLogPanel();
     alert('✅ 실기 훈련 일지가 저장되었습니다!');
   }
@@ -1428,7 +1722,7 @@
     const k = activeEventKey;
     const m = EVENTS_META[k];
     const ev = currentStu.events_data[k];
-    const res = calcDeduction(k, ev);
+    const res = calcEventProgress(k, ev);
     document.getElementById('growth-chart-title').textContent = `📈 [${m.name}] 실기 기록 변화 추이`;
     document.getElementById('growth-target-label').textContent = `목표 만점 기준: ${ev.targetMax}${m.unit} (${res.label})`;
     document.getElementById('rec-date').value = getTodayStr();
@@ -1436,7 +1730,7 @@
 
     const recs = (currentStu.records || []).map((r, i) => ({ ...r, _idx: i })).filter(r => r.event === k).sort((a, b) => a.date.localeCompare(b.date));
     document.getElementById('rec-tbody').innerHTML = recs.slice().reverse().map(r => {
-      const rCalc = calcDeduction(k, { ...ev, current: r.value });
+      const rCalc = calcEventProgress(k, { ...ev, current: r.value });
       return `<tr><td>${r.date}</td><td><strong>${r.value}${m.unit}</strong></td><td>${ev.targetMax}${m.unit}</td><td><strong>${rCalc.label}</strong></td><td><button class="btn btn-rose" style="padding:3px 7px; font-size:11px;" onclick="deleteRecord(${r._idx})">삭제</button></td></tr>`;
     }).join('');
 
@@ -1503,6 +1797,11 @@
       }
     }, 100);
   }
+  function startCustomCountdown() {
+    const val = parseFloat(document.getElementById('custom-timer-sec').value);
+    if (isNaN(val) || val <= 0) { alert('1초 이상의 숫자를 입력해 주세요.'); return; }
+    startCountdown(val, `⏱️ 사용자 지정 타이머 (${val}초 작동 중)`);
+  }
   function stopTimer() {
     if (timerInt) { clearInterval(timerInt); timerInt = null; }
     document.getElementById('timer-display').textContent = '00.0';
@@ -1510,14 +1809,15 @@
 
   function exportAllCSV() {
     if (!isAdmin) return;
-    let csv = "\uFEFF승인상태,아이디,학번,실명,성별,반,목표시험일,누적훈련일수,총일지건수,종목별감점요약\n";
+    let csv = "\uFEFF승인상태,아이디,학년반,번호,실명,성별,목표시험일,누적훈련일수,총일지건수,종목별달성현황\n";
     studentList.forEach(s => {
+      const parsed = parseGradeClassNum(s);
       const days = new Set((s.logs || []).map(l => l.date)).size;
       const summary = Object.keys(s.events_data || {}).filter(k => s.events_data[k].enabled).map(k => {
-        const r = calcDeduction(k, s.events_data[k]);
-        return `${EVENTS_META[k].name}:${s.events_data[k].current}${EVENTS_META[k].unit}(${r.ded === 0 ? '만점' : `-${r.ded}감`})`;
+        const r = calcEventProgress(k, s.events_data[k]);
+        return `${EVENTS_META[k].name}:${s.events_data[k].current}/${s.events_data[k].targetMax}${EVENTS_META[k].unit}(${r.shortBadge})`;
       }).join(' / ');
-      csv += `"${s.approved === false ? '승인대기' : '승인완료'}","${s.login_id}","${s.student_number}","${s.real_name}","${s.gender}","${s.grade_class || ''}","${s.exam_date}",${days},${(s.logs||[]).length},"${summary}"\n`;
+      csv += `"${s.approved === false ? '승인대기' : '승인완료'}","${s.login_id}","${s.grade_class || `${parsed.g}학년 ${parsed.c}반`}","${parsed.n || ''}","${s.real_name}","${s.gender}","${s.exam_date}",${days},${(s.logs||[]).length},"${summary}"\n`;
     });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
